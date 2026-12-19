@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>ثبت نام | یلدا شاپ</title>
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="css/fontawesome/fontawesome.min.css">
+    <link rel="stylesheet" href="css/subpages.css">
+    <script src="js/auth-guard.js"></script>
+</head>
+<body>
+    <!-- Menu -->
+    <header class="site-header">
+        <div class="container">
+            <div class="nav-bar">
+                <div class="brand-group">
+                    <a class="brand-name-link" href="index.html" aria-label="یلدا شاپ">یلدا <span>شاپ</span></a>
+                    <a class="account-btn brand-account" href="account.html" aria-label="حساب کاربری" title="حساب کاربری">
+                        <span class="icon-box" aria-hidden="true"><i class="fas fa-user"></i></span>
+                        <span class="label">حساب کاربری</span>
+                    </a>
+                </div>
+
+                <nav class="desktop-menu" aria-label="منوی اصلی">
+                    <ul class="main-menu">
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="index.html#products">پرفروشترینها</a></li>
+                        <li><a href="index.html#discounts">تخفیفهای ویژه</a></li>
+                        <li><a href="index.html#tools">ابزارآلات</a></li>
+                        <li><a href="tracking.html">پیگیری سفارش</a></li>
+                    </ul>
+                </nav>
+
+                <div class="nav-actions">
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر حالت شب و روز" aria-pressed="true" title="تغییر حالت شب و روز">
+                        <span class="icon-box" aria-hidden="true"><i class="fas fa-sun" id="themeIcon"></i></span>
+                        <span class="label" id="themeLabel">حالت روز</span>
+                    </button>
+                    <a class="cart-btn" href="cart.html" aria-label="سبد خرید" title="سبد خرید">
+                        <span class="icon-box" aria-hidden="true"><i class="fas fa-shopping-cart"></i></span>
+                        <span class="label">سبد خرید</span>
+                        <span class="cart-count" id="cartCount">۰</span>
+                    </a>
+                    <button type="button" class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">
+                        <i class="fas fa-bars" id="menuToggleIcon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mobile-menu" id="mobileMenu">
+                <nav aria-label="منوی موبایل">
+                    <ul class="main-menu">
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="index.html#products">پرفروشترینها</a></li>
+                        <li><a href="index.html#discounts">تخفیفهای ویژه</a></li>
+                        <li><a href="index.html#tools">ابزارآلات</a></li>
+                        <li><a href="tracking.html">پیگیری سفارش</a></li>
+                        <li><a href="cart.html">سبد خرید</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="sub-page">
+        <div class="container">
+            <section class="sub-hero">
+                <div class="sub-hero-inner">
+                    <span class="sub-kicker"><i class="fas fa-user-plus"></i> ثبت نام</span>
+                    <h1>حساب جدید خود را بسازید</h1>
+                    <p>با ثبت نام میتوانید محصولات را به سبد خرید اضافه کنید و خرید خود را تکمیل نمایید.</p>
+                </div>
+            </section>
+
+            <section class="auth-wrap" aria-label="ثبت نام">
+                <div class="auth-card">
+                    <form id="registerForm" novalidate>
+                        <div class="auth-field">
+                            <label for="regName">نام و نام خانوادگی</label>
+                            <input type="text" id="regName" name="regName" autocomplete="name" placeholder="نام خود را وارد کن">
+                        </div>
+                        <div class="auth-field">
+                            <label for="regId">ایمیل یا شماره موبایل</label>
+                            <input type="text" id="regId" name="regId" autocomplete="username" placeholder="مثال: ۰۹۱۲۳۴۵۶۷۸۹">
+                        </div>
+                        <div class="auth-field">
+                            <label for="regPass">رمز عبور</label>
+                            <input type="password" id="regPass" name="regPass" autocomplete="new-password" placeholder="حداقل ۴ کاراکتر">
+                        </div>
+                        <div class="auth-field">
+                            <label for="regPass2">تکرار رمز عبور</label>
+                            <input type="password" id="regPass2" name="regPass2" autocomplete="new-password" placeholder="رمز عبور را دوباره وارد کن">
+                        </div>
+                        <p class="auth-error" id="registerError" role="alert"></p>
+                        <button type="submit" class="auth-submit">ثبت نام و ورود</button>
+                    </form>
+                    <p class="auth-hint">حساب داری؟ <a href="login.html">وارد شو</a>.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Premium final footer -->
+    <footer class="site-footer" id="siteFooter">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a class="footer-brand" href="index.html" aria-label="یلدا شاپ">
+                        <span class="brand-mark" aria-hidden="true"><i class="fas fa-seedling"></i></span>
+                        <span class="brand-name">یلدا <span>شاپ</span></span>
+                    </a>
+                    <p class="footer-desc">فروشگاه ابزارآلات و تجهیزات صنعتی یلدا شاپ؛ جایی برای انتخاب دریل، دستگاه جوش، ابزار دستی و متعلقات حرفهای با تمرکز بر کیفیت، دوام و خریدی ساده.</p>
+                    <div class="footer-ornaments" aria-hidden="true"><i></i><span></span><i></i><span></span><i></i></div>
+                </div>
+                <nav class="footer-nav" aria-label="لینکهای سریع فوتر">
+                    <h2 class="footer-col-title">دسترسی سریع</h2>
+                    <ul class="footer-links">
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="index.html#products">محصولات</a></li>
+                        <li><a href="blog.html">وبلاگ</a></li>
+                        <li><a href="privacy.html">حریم خصوصی</a></li>
+                        <li><a href="tracking.html">پیگیری سفارش</a></li>
+                    </ul>
+                </nav>
+                <section class="footer-blog" aria-labelledby="footerBlogTitle">
+                    <h2 class="footer-col-title" id="footerBlogTitle">آخرین مطالب وبلاگ</h2>
+                    <ul class="footer-blog-list">
+                        <li>
+                            <a class="footer-post" href="blog.html#post-1">
+                                <img src="https://images.unsplash.com/photo-1590635023142-73c3d34f2805?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70" alt="دریل شارژی" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70'">
+                                <span>راهنمای انتخاب دریل شارژی مناسب کارگاه</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-post" href="blog.html#post-2">
+                                <img src="https://images.unsplash.com/photo-1585569695919-db237e7cc455?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70" alt="جعبه ابزار" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70'">
+                                <span>چگونه یک جعبهابزار حرفهای بچینیم؟</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-post" href="blog.html#post-3">
+                                <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70" alt="تجهیزات ایمنی" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70'">
+                                <span>ایمنی در کارگاه؛ از کجا باید شروع کنیم</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <a class="footer-blog-more" href="blog.html">مشاهده همه مطالب وبلاگ <i class="fas fa-arrow-left"></i></a>
+                </section>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© <span id="footerYear"></span> <strong>یلدا شاپ</strong> — تمام حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/subpages.js"></script>
+    <script>
+        (function () {
+            var nextParam = new URLSearchParams(window.location.search).get('next');
+            var loginLink = document.querySelector('.auth-hint a[href="login.html"]');
+            if (loginLink && nextParam) {
+                loginLink.href = 'login.html?next=' + encodeURIComponent(nextParam);
+            }
+
+            function finish(user) {
+                try {
+                    localStorage.setItem('site-user', JSON.stringify(user));
+                    localStorage.setItem('site-auth', 'logged-in');
+                } catch (e) {}
+
+                var rawNext = nextParam || 'index.html';
+                var match = rawNext.match(/(index|blog|cart|account|register|login)\.html([?#][^'"]*)?/);
+                var next = match ? match[0] : 'index.html';
+                var hash = '';
+                var hashIndex = next.indexOf('#');
+                if (hashIndex > -1) { hash = next.slice(hashIndex); next = next.slice(0, hashIndex); }
+                window.location.replace(next + (next.indexOf('?') === -1 ? '?' : '&') + 'logged=1' + hash);
+            }
+
+            var registerForm = document.getElementById('registerForm');
+            if (registerForm) {
+                registerForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var name = document.getElementById('regName').value.trim();
+                    var id = document.getElementById('regId').value.trim();
+                    var pass = document.getElementById('regPass').value;
+                    var pass2 = document.getElementById('regPass2').value;
+                    var error = document.getElementById('registerError');
+                    if (!name) { error.textContent = 'نام خود را وارد کن.'; return; }
+                    if (!id) { error.textContent = 'ایمیل یا شماره موبایل را وارد کن.'; return; }
+                    if (pass.length < 4) { error.textContent = 'رمز عبور باید حداقل ۴ کاراکتر باشد.'; return; }
+                    if (pass !== pass2) { error.textContent = 'تکرار رمز عبور درست نیست.'; return; }
+                    error.textContent = '';
+                    finish({ name: name, id: id });
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

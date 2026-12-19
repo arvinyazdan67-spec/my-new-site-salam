@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>حساب کاربری | یلدا شاپ</title>
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="css/fontawesome/fontawesome.min.css">
+    <link rel="stylesheet" href="css/subpages.css">
+    <script src="js/auth-guard.js"></script>
+</head>
+<body>
+    <!-- Menu -->
+    <header class="site-header">
+        <div class="container">
+            <div class="nav-bar">
+                <div class="brand-group">
+                    <a class="brand-name-link" href="index.html" aria-label="یلدا شاپ">یلدا <span>شاپ</span></a>
+                    <a class="account-btn active-account brand-account" href="account.html" aria-label="حساب کاربری" title="حساب کاربری">
+                        <span class="icon-box" aria-hidden="true"><i class="fas fa-user"></i></span>
+                        <span class="label">حساب کاربری</span>
+                    </a>
+                </div>
+
+                <nav class="desktop-menu" aria-label="منوی اصلی">
+                    <ul class="main-menu">
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="index.html#products">پرفروشترینها</a></li>
+                        <li><a href="index.html#discounts">تخفیفهای ویژه</a></li>
+                        <li><a href="index.html#tools">ابزارآلات</a></li>
+                        <li><a href="tracking.html">پیگیری سفارش</a></li>
+                    </ul>
+                </nav>
+
+                <div class="nav-actions">
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر حالت شب و روز" aria-pressed="true" title="تغییر حالت شب و روز">
+                        <span class="icon-box" aria-hidden="true"><i class="fas fa-sun" id="themeIcon"></i></span>
+                        <span class="label" id="themeLabel">حالت روز</span>
+                    </button>
+                    <a class="cart-btn" href="cart.html" aria-label="سبد خرید" title="سبد خرید">
+                        <span class="icon-box" aria-hidden="true"><i class="fas fa-shopping-cart"></i></span>
+                        <span class="label">سبد خرید</span>
+                        <span class="cart-count" id="cartCount">۰</span>
+                    </a>
+                    <button type="button" class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">
+                        <i class="fas fa-bars" id="menuToggleIcon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mobile-menu" id="mobileMenu">
+                <nav aria-label="منوی موبایل">
+                    <ul class="main-menu">
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="index.html#products">پرفروشترینها</a></li>
+                        <li><a href="index.html#discounts">تخفیفهای ویژه</a></li>
+                        <li><a href="index.html#tools">ابزارآلات</a></li>
+                        <li><a href="tracking.html">پیگیری سفارش</a></li>
+                        <li><a href="cart.html">سبد خرید</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container dash-layout">
+        <aside class="dash-sidebar">
+            <div class="dash-user">
+                <div class="dash-avatar"><i class="fas fa-user" id="dashAvatarIcon"></i></div>
+                <div>
+                    <h3 id="dashName">کاربر مهمان</h3>
+                    <p id="dashPhone">—</p>
+                </div>
+            </div>
+            <nav class="dash-nav" id="dashNav" aria-label="منوی حساب کاربری">
+                <button type="button" class="account-nav active" data-panel="profilePanel" data-title="مشخصات کاربری" data-desc="اطلاعات حساب خود را مشاهده و ویرایش کنید.">
+                    <span><i class="fas fa-user"></i></span> مشخصات کاربری
+                </button>
+                <button type="button" class="account-nav" data-panel="ordersPanel" data-title="سفارشات من" data-desc="لیست سفارشهای ثبتشده شما.">
+                    <span><i class="fas fa-box"></i></span> سفارشات من <span class="dash-badge" id="orderBadge">۰</span>
+                </button>
+                <button type="button" class="account-nav" data-panel="favoritesPanel" data-title="علاقهمندیها" data-desc="محصولاتی که برای بعد ذخیره کردهاید.">
+                    <span><i class="fas fa-heart"></i></span> علاقهمندیها
+                </button>
+                <button type="button" class="account-nav" data-panel="addressPanel" data-title="آدرسهای من" data-desc="آدرس پیشفرض خود را برای سفارشها تنظیم کنید.">
+                    <span><i class="fas fa-map-marker-alt"></i></span> آدرسهای من
+                </button>
+                <a href="cart.html"><span><i class="fas fa-shopping-cart"></i></span> سبد خرید</a>
+                <a href="tracking.html"><span><i class="fas fa-truck"></i></span> پیگیری سفارش</a>
+            </nav>
+        </aside>
+
+        <section class="dash-content">
+            <div class="dash-head">
+                <div>
+                    <h1 id="dashTitle">مشخصات کاربری</h1>
+                    <p id="dashDesc">اطلاعات حساب خود را مشاهده و ویرایش کنید.</p>
+                </div>
+            </div>
+
+            <div class="dash-panel guest-dash" id="guestPanel" hidden>
+                <i class="fas fa-user-lock"></i>
+                <h2>وارد حساب کاربری شوید</h2>
+                <p>برای دیدن مشخصات، سفارشها و آدرسهای خود ابتدا وارد شوید یا حساب جدید بسازید.</p>
+                <a class="dash-btn" href="login.html?next=account.html">ورود</a>
+                <a class="dash-btn dash-btn-outline" href="register.html?next=account.html">ثبت نام</a>
+            </div>
+
+            <div class="dash-panel" id="profilePanel">
+                <form id="profileForm" novalidate>
+                    <div class="dash-form-grid">
+                        <div class="dash-field">
+                            <label for="fullName">نام و نام خانوادگی</label>
+                            <input type="text" id="fullName" name="fullName" placeholder="نام خود را وارد کن">
+                        </div>
+                        <div class="dash-field">
+                            <label for="mobile">شماره موبایل</label>
+                            <input type="tel" id="mobile" name="mobile" dir="ltr" placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+                        </div>
+                        <div class="dash-field">
+                            <label for="email">ایمیل</label>
+                            <input type="email" id="email" name="email" dir="ltr" placeholder="example@email.com">
+                        </div>
+                        <div class="dash-field">
+                            <label for="nationalCode">کد ملی</label>
+                            <input type="text" id="nationalCode" name="nationalCode" inputmode="numeric" placeholder="کد ملی خود را وارد کن">
+                        </div>
+                        <div class="dash-field">
+                            <label for="birthDate">تاریخ تولد</label>
+                            <input type="text" id="birthDate" name="birthDate" placeholder="۱۳۷۵/۰۵/۱۲">
+                        </div>
+                        <div class="dash-field">
+                            <label for="gender">جنسیت</label>
+                            <select id="gender" name="gender">
+                                <option value="">انتخاب کنید</option>
+                                <option value="زن">زن</option>
+                                <option value="مرد">مرد</option>
+                            </select>
+                        </div>
+                        <div class="dash-field dash-field-full">
+                            <label for="bio">درباره من</label>
+                            <textarea id="bio" name="bio" placeholder="درباره خودتان بنویسید..."></textarea>
+                        </div>
+                    </div>
+                    <div class="dash-form-actions">
+                        <button type="submit" class="dash-btn">ذخیره تغییرات</button>
+                        <span class="dash-save-msg" id="profileSaved" aria-live="polite"></span>
+                    </div>
+                </form>
+            </div>
+
+            <div class="dash-panel" id="ordersPanel" hidden>
+                <div class="order-list" id="ordersList"></div>
+            </div>
+
+            <div class="dash-panel" id="favoritesPanel" hidden>
+                <div class="dash-empty">
+                    <i class="fas fa-heart"></i>
+                    هنوز علاقهمندیای ذخیره نکردهاید.<br>
+                    <a class="dash-btn dash-btn-outline" href="index.html#products">مشاهده محصولات</a>
+                </div>
+            </div>
+
+            <div class="dash-panel" id="addressPanel" hidden>
+                <form id="addressForm" novalidate>
+                    <div class="dash-form-grid">
+                        <div class="dash-field">
+                            <label for="province">استان</label>
+                            <input type="text" id="province" name="province" placeholder="مثال: تهران">
+                        </div>
+                        <div class="dash-field">
+                            <label for="city">شهر</label>
+                            <input type="text" id="city" name="city" placeholder="مثال: تهران">
+                        </div>
+                        <div class="dash-field dash-field-full">
+                            <label for="fullAddress">آدرس کامل</label>
+                            <textarea id="fullAddress" name="fullAddress" placeholder="خیابان، کوچه، پلاک و واحد"></textarea>
+                        </div>
+                        <div class="dash-field">
+                            <label for="postalCode">کد پستی</label>
+                            <input type="text" id="postalCode" name="postalCode" inputmode="numeric" dir="ltr" placeholder="۱۲۳۴۵۶۷۸۹۰">
+                        </div>
+                    </div>
+                    <div class="dash-form-actions">
+                        <button type="submit" class="dash-btn">ذخیره آدرس</button>
+                        <span class="dash-save-msg" id="addressSaved" aria-live="polite"></span>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Premium final footer -->
+    <footer class="site-footer" id="siteFooter">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a class="footer-brand" href="index.html" aria-label="یلدا شاپ">
+                        <span class="brand-mark" aria-hidden="true"><i class="fas fa-seedling"></i></span>
+                        <span class="brand-name">یلدا <span>شاپ</span></span>
+                    </a>
+                    <p class="footer-desc">فروشگاه ابزارآلات و تجهیزات صنعتی یلدا شاپ؛ جایی برای انتخاب دریل، دستگاه جوش، ابزار دستی و متعلقات حرفهای با تمرکز بر کیفیت، دوام و خریدی ساده.</p>
+                    <div class="footer-ornaments" aria-hidden="true"><i></i><span></span><i></i><span></span><i></i></div>
+                </div>
+                <nav class="footer-nav" aria-label="لینکهای سریع فوتر">
+                    <h2 class="footer-col-title">دسترسی سریع</h2>
+                    <ul class="footer-links">
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="index.html#products">محصولات</a></li>
+                        <li><a href="blog.html">وبلاگ</a></li>
+                        <li><a href="privacy.html">حریم خصوصی</a></li>
+                        <li><a href="tracking.html">پیگیری سفارش</a></li>
+                    </ul>
+                </nav>
+                <section class="footer-blog" aria-labelledby="footerBlogTitle">
+                    <h2 class="footer-col-title" id="footerBlogTitle">آخرین مطالب وبلاگ</h2>
+                    <ul class="footer-blog-list">
+                        <li>
+                            <a class="footer-post" href="blog.html#post-1">
+                                <img src="https://images.unsplash.com/photo-1590635023142-73c3d34f2805?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70" alt="دریل شارژی" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70'">
+                                <span>راهنمای انتخاب دریل شارژی مناسب کارگاه</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-post" href="blog.html#post-2">
+                                <img src="https://images.unsplash.com/photo-1585569695919-db237e7cc455?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70" alt="جعبه ابزار" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70'">
+                                <span>چگونه یک جعبهابزار حرفهای بچینیم؟</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-post" href="blog.html#post-3">
+                                <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70" alt="تجهیزات ایمنی" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70'">
+                                <span>ایمنی در کارگاه؛ از کجا باید شروع کنیم</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <a class="footer-blog-more" href="blog.html">مشاهده همه مطالب وبلاگ <i class="fas fa-arrow-left"></i></a>
+                </section>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© <span id="footerYear"></span> <strong>یلدا شاپ</strong> — تمام حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/subpages.js"></script>
+    <script>
+        (function () {
+            var utils = window.ShopUtils;
+            var auth = window.ShopAuth;
+            var logged = auth ? auth.isLoggedIn() : false;
+            var user = null;
+            var profile = null;
+            var address = null;
+            try { user = JSON.parse(localStorage.getItem('site-user') || 'null'); } catch (e) {}
+            try { profile = JSON.parse(localStorage.getItem('site-profile') || 'null'); } catch (e) {}
+            try { address = JSON.parse(localStorage.getItem('site-address') || 'null'); } catch (e) {}
+            if (!profile || typeof profile !== 'object') profile = {};
+            if (!address || typeof address !== 'object') address = {};
+
+            var panels = document.querySelectorAll('.dash-panel');
+            var navButtons = document.querySelectorAll('.account-nav');
+            var titleEl = document.getElementById('dashTitle');
+            var descEl = document.getElementById('dashDesc');
+            var guestPanel = document.getElementById('guestPanel');
+
+            function showPanel(id) {
+                panels.forEach(function (panel) { panel.hidden = panel.id !== id; });
+                var active = document.querySelector('.account-nav[data-panel="' + id + '"]');
+                navButtons.forEach(function (btn) { btn.classList.toggle('active', btn === active); });
+                if (active) {
+                    titleEl.textContent = active.getAttribute('data-title');
+                    descEl.textContent = active.getAttribute('data-desc');
+                }
+            }
+
+            navButtons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    if (!logged) { showPanel('guestPanel'); return; }
+                    showPanel(btn.getAttribute('data-panel'));
+                    if (btn.getAttribute('data-panel') === 'ordersPanel') renderOrders();
+                });
+            });
+
+            function fill(id, value) {
+                var el = document.getElementById(id);
+                if (el) el.value = value || '';
+            }
+            fill('fullName', profile.fullName || (user ? user.name : ''));
+            fill('mobile', profile.mobile || (user ? user.id : ''));
+            fill('email', profile.email || '');
+            fill('nationalCode', profile.nationalCode || '');
+            fill('birthDate', profile.birthDate || '');
+            fill('gender', profile.gender || '');
+            fill('bio', profile.bio || '');
+            fill('province', address.province || '');
+            fill('city', address.city || '');
+            fill('fullAddress', address.fullAddress || '');
+            fill('postalCode', address.postalCode || '');
+
+            document.getElementById('dashName').textContent = profile.fullName || (user ? user.name : 'کاربر مهمان') || 'کاربر مهمان';
+            document.getElementById('dashPhone').textContent = profile.mobile || (user ? user.id : '') || '—';
+
+            function renderOrders() {
+                var list = document.getElementById('ordersList');
+                var orders = [];
+                try { orders = JSON.parse(localStorage.getItem('site-orders') || '[]'); } catch (e) {}
+                if (!Array.isArray(orders)) orders = [];
+                var badge = document.getElementById('orderBadge');
+                if (badge) badge.textContent = utils ? utils.toFa(orders.length) : String(orders.length);
+
+                if (!orders.length) {
+                    list.innerHTML = '<div class="dash-empty"><i class="fas fa-box-open"></i>هنوز سفارش ثبت نکردهاید.<br><a class="dash-btn dash-btn-outline" href="index.html#products">مشاهده محصولات</a></div>';
+                    return;
+                }
+                list.innerHTML = orders.map(function (order) {
+                    var items = (order.items || []).map(function (item) {
+                        return '<span>' + String(item.name || 'محصول') + ' × ' + (utils ? utils.toFa(item.qty) : item.qty) + '</span>';
+                    }).join('');
+                    var total = utils ? utils.formatPrice(order.total || 0) : String(order.total || 0);
+                    return '<article class="order-card">' +
+                        '<div class="order-card-head"><strong>سفارش شماره ' + (utils ? utils.toFa(order.code || '—') : (order.code || '—')) + '</strong>' +
+                        '<span>' + String(order.date || '') + '</span><span class="order-status">تکمیل شده</span></div>' +
+                        '<div class="order-items">' + items + '</div>' +
+                        '<div class="order-total">جمع: ' + total + '</div>' +
+                        '<a class="dash-btn dash-btn-outline order-track" href="tracking.html?code=' + encodeURIComponent(order.code || '') + '">پیگیری سفارش</a></article>';
+                }).join('');
+            }
+            renderOrders();
+
+            var profileForm = document.getElementById('profileForm');
+            if (profileForm) {
+                profileForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    if (!logged) { showPanel('guestPanel'); return; }
+                    profile = {
+                        fullName: document.getElementById('fullName').value.trim(),
+                        mobile: document.getElementById('mobile').value.trim(),
+                        email: document.getElementById('email').value.trim(),
+                        nationalCode: document.getElementById('nationalCode').value.trim(),
+                        birthDate: document.getElementById('birthDate').value.trim(),
+                        gender: document.getElementById('gender').value,
+                        bio: document.getElementById('bio').value.trim()
+                    };
+                    try { localStorage.setItem('site-profile', JSON.stringify(profile)); } catch (err) {}
+                    if (user) {
+                        user.name = profile.fullName || user.name;
+                        user.id = profile.mobile || user.id;
+                        try { localStorage.setItem('site-user', JSON.stringify(user)); } catch (err) {}
+                    }
+                    document.getElementById('dashName').textContent = profile.fullName || (user ? user.name : 'کاربر');
+                    document.getElementById('dashPhone').textContent = profile.mobile || (user ? user.id : '—');
+                    document.getElementById('profileSaved').textContent = 'تغییرات ذخیره شد.';
+                    if (utils) utils.showToast('اطلاعات حساب ذخیره شد.');
+                });
+            }
+
+            var addressForm = document.getElementById('addressForm');
+            if (addressForm) {
+                addressForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    if (!logged) { showPanel('guestPanel'); return; }
+                    address = {
+                        province: document.getElementById('province').value.trim(),
+                        city: document.getElementById('city').value.trim(),
+                        fullAddress: document.getElementById('fullAddress').value.trim(),
+                        postalCode: document.getElementById('postalCode').value.trim()
+                    };
+                    try { localStorage.setItem('site-address', JSON.stringify(address)); } catch (err) {}
+                    document.getElementById('addressSaved').textContent = 'آدرس ذخیره شد.';
+                    if (utils) utils.showToast('آدرس شما ذخیره شد.');
+                });
+            }
+
+
+            if (logged) {
+                showPanel('profilePanel');
+            } else {
+                panels.forEach(function (panel) { panel.hidden = panel.id !== 'guestPanel'; });
+                navButtons.forEach(function (btn) { btn.hidden = true; btn.classList.remove('active'); });
+                titleEl.textContent = 'حساب کاربری';
+                descEl.textContent = 'برای دیدن اطلاعات حساب خود وارد شوید.';
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>سبد خرید | یلدا شاپ</title>
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="css/fontawesome/fontawesome.min.css">
+    <link rel="stylesheet" href="css/subpages.css">
+    <script src="js/auth-guard.js"></script>
+</head>
+<body>
+    <!-- Menu -->
+    <header class="site-header">
+        <div class="container">
+            <div class="nav-bar">
+                <div class="brand-group">
+                    <a class="brand-name-link" href="index.html" aria-label="یلدا شاپ">یلدا <span>شاپ</span></a>
+                    <a class="account-btn brand-account" href="account.html" aria-label="حساب کاربری" title="حساب کاربری">
+                        <span class="icon-box" aria-hidden="true"><i class="fas fa-user"></i></span>
+                        <span class="label">حساب کاربری</span>
+                    </a>
+                </div>
+
+                <nav class="desktop-menu" aria-label="منوی اصلی">
+                    <ul class="main-menu">
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="index.html#products">پرفروشترینها</a></li>
+                        <li><a href="index.html#discounts">تخفیفهای ویژه</a></li>
+                        <li><a href="index.html#tools">ابزارآلات</a></li>
+                        <li><a href="tracking.html">پیگیری سفارش</a></li>
+                    </ul>
+                </nav>
+
+                <div class="nav-actions">
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر حالت شب و روز" aria-pressed="true" title="تغییر حالت شب و روز">
+                        <span class="icon-box" aria-hidden="true"><i class="fas fa-sun" id="themeIcon"></i></span>
+                        <span class="label" id="themeLabel">حالت روز</span>
+                    </button>
+                    <a class="cart-btn active-cart" href="cart.html" aria-label="سبد خرید" title="سبد خرید">
+                        <span class="icon-box" aria-hidden="true"><i class="fas fa-shopping-cart"></i></span>
+                        <span class="label">سبد خرید</span>
+                        <span class="cart-count" id="cartCount">۰</span>
+                    </a>
+                    <button type="button" class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">
+                        <i class="fas fa-bars" id="menuToggleIcon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mobile-menu" id="mobileMenu">
+                <nav aria-label="منوی موبایل">
+                    <ul class="main-menu">
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="index.html#products">پرفروشترینها</a></li>
+                        <li><a href="index.html#discounts">تخفیفهای ویژه</a></li>
+                        <li><a href="index.html#tools">ابزارآلات</a></li>
+                        <li><a href="tracking.html">پیگیری سفارش</a></li>
+                        <li><a class="active" href="cart.html">سبد خرید</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="sub-page">
+        <div class="container">
+            <section class="sub-hero">
+                <div class="sub-hero-inner">
+                    <span class="sub-kicker"><i class="fas fa-shopping-cart"></i> سبد خرید</span>
+                    <h1>سبد خرید شما</h1>
+                    <p>محصولاتی که از فروشگاه اضافه کردی اینجاست. تعدادشان را عوض کن، حذفشان کن یا خریدت را نهایی کن.</p>
+                    <a class="back-link" href="index.html">بازگشت به فروشگاه <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </section>
+
+            <section class="cart-layout" id="cartLayout" aria-label="سبد خرید">
+                <div class="cart-list" id="cartList"></div>
+
+                <aside class="cart-summary" id="cartSummary">
+                    <h2>خلاصه سفارش</h2>
+                    <div class="summary-line"><span>تعداد محصولات</span><strong id="summaryCount">۰</strong></div>
+                    <div class="summary-line"><span>هزینه ارسال</span><strong>رایگان</strong></div>
+                    <div class="summary-total"><span>جمع کل</span><strong id="summaryTotal">۰ تومان</strong></div>
+                    <button type="button" class="summary-checkout" id="checkoutBtn">تکمیل خرید</button>
+                    <a class="summary-back" href="index.html">ادامه خرید از فروشگاه</a>
+                </aside>
+
+                <div class="cart-empty" id="cartEmpty" hidden>
+                    <div class="empty-icon" aria-hidden="true"><i class="fas fa-shopping-basket"></i></div>
+                    <h2>سبد خریدت خالیه</h2>
+                    <p>یکی از محصولات فروشگاه را اضافه کن تا اینجا دیده شود.</p>
+                    <a class="empty-cta" href="index.html">رفتن به محصولات <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Premium final footer -->
+    <footer class="site-footer" id="siteFooter">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a class="footer-brand" href="index.html" aria-label="یلدا شاپ">
+                        <span class="brand-mark" aria-hidden="true"><i class="fas fa-seedling"></i></span>
+                        <span class="brand-name">یلدا <span>شاپ</span></span>
+                    </a>
+                    <p class="footer-desc">فروشگاه ابزارآلات و تجهیزات صنعتی یلدا شاپ؛ جایی برای انتخاب دریل، دستگاه جوش، ابزار دستی و متعلقات حرفهای با تمرکز بر کیفیت، دوام و خریدی ساده.</p>
+                    <div class="footer-ornaments" aria-hidden="true"><i></i><span></span><i></i><span></span><i></i></div>
+                </div>
+                <nav class="footer-nav" aria-label="لینکهای سریع فوتر">
+                    <h2 class="footer-col-title">دسترسی سریع</h2>
+                    <ul class="footer-links">
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="index.html#products">محصولات</a></li>
+                        <li><a href="blog.html">وبلاگ</a></li>
+                        <li><a href="privacy.html">حریم خصوصی</a></li>
+                        <li><a href="tracking.html">پیگیری سفارش</a></li>
+                    </ul>
+                </nav>
+                <section class="footer-blog" aria-labelledby="footerBlogTitle">
+                    <h2 class="footer-col-title" id="footerBlogTitle">آخرین مطالب وبلاگ</h2>
+                    <ul class="footer-blog-list">
+                        <li>
+                            <a class="footer-post" href="blog.html#post-1">
+                                <img src="https://images.unsplash.com/photo-1590635023142-73c3d34f2805?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70" alt="دریل شارژی" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70'">
+                                <span>راهنمای انتخاب دریل شارژی مناسب کارگاه</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-post" href="blog.html#post-2">
+                                <img src="https://images.unsplash.com/photo-1585569695919-db237e7cc455?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70" alt="جعبه ابزار" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70'">
+                                <span>چگونه یک جعبهابزار حرفهای بچینیم؟</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-post" href="blog.html#post-3">
+                                <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70" alt="تجهیزات ایمنی" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70'">
+                                <span>ایمنی در کارگاه؛ از کجا باید شروع کنیم</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <a class="footer-blog-more" href="blog.html">مشاهده همه مطالب وبلاگ <i class="fas fa-arrow-left"></i></a>
+                </section>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© <span id="footerYear"></span> <strong>یلدا شاپ</strong> — تمام حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/subpages.js"></script>
+    <script>
+        (function () {
+            var utils = window.ShopUtils;
+            if (!utils) return;
+
+            /* Carry the cart over even when pages are previewed from isolated origins */
+            try {
+                var payload = new URLSearchParams(window.location.search).get('cart');
+                if (payload) {
+                    var incoming = JSON.parse(payload);
+                    if (incoming && typeof incoming === 'object' && !Array.isArray(incoming)) {
+                        utils.saveCart(incoming);
+                    }
+                    window.history.replaceState(null, '', window.location.pathname);
+                }
+            } catch (e) {}
+
+            var list = document.getElementById('cartList');
+            var empty = document.getElementById('cartEmpty');
+            var summary = document.getElementById('cartSummary');
+            var summaryCount = document.getElementById('summaryCount');
+            var summaryTotal = document.getElementById('summaryTotal');
+            var checkoutBtn = document.getElementById('checkoutBtn');
+
+            function makeRow(id, item) {
+                var row = document.createElement('div');
+                row.className = 'cart-row';
+
+                var img = document.createElement('img');
+                img.src = item.img || '';
+                img.alt = item.name;
+                img.loading = 'lazy';
+                img.onerror = function () {
+                    this.onerror = null;
+                    this.src = 'https://picsum.photos/seed/' + encodeURIComponent(id) + '/200/200';
+                };
+
+                var info = document.createElement('div');
+                info.className = 'cart-row-info';
+                var title = document.createElement('strong');
+                title.textContent = item.name;
+                var unit = document.createElement('span');
+                unit.textContent = 'قیمت واحد: ' + utils.formatPrice(item.price);
+                var lineTotal = document.createElement('span');
+                lineTotal.className = 'cart-row-price';
+                lineTotal.textContent = 'جمع: ' + utils.formatPrice(item.price * item.qty);
+                info.appendChild(title);
+                info.appendChild(unit);
+                info.appendChild(lineTotal);
+
+                var actions = document.createElement('div');
+                actions.className = 'cart-actions';
+
+                var qty = document.createElement('div');
+                qty.className = 'qty-control';
+                var minus = document.createElement('button');
+                minus.type = 'button';
+                minus.textContent = '-';
+                minus.setAttribute('aria-label', 'کاهش تعداد ' + item.name);
+                minus.setAttribute('data-id', id);
+                minus.setAttribute('data-act', 'minus');
+                var value = document.createElement('span');
+                value.textContent = utils.toFa(item.qty);
+                var plus = document.createElement('button');
+                plus.type = 'button';
+                plus.textContent = '+';
+                plus.setAttribute('aria-label', 'افزایش تعداد ' + item.name);
+                plus.setAttribute('data-id', id);
+                plus.setAttribute('data-act', 'plus');
+                qty.appendChild(minus);
+                qty.appendChild(value);
+                qty.appendChild(plus);
+
+                var remove = document.createElement('button');
+                remove.type = 'button';
+                remove.className = 'cart-row-remove';
+                remove.setAttribute('aria-label', 'حذف ' + item.name);
+                remove.setAttribute('data-id', id);
+                remove.setAttribute('data-act', 'remove');
+                remove.innerHTML = '<i class="fas fa-trash"></i> حذف';
+
+                actions.appendChild(qty);
+                actions.appendChild(remove);
+                row.appendChild(img);
+                row.appendChild(info);
+                row.appendChild(actions);
+                return row;
+            }
+
+            function render() {
+                var cart = utils.readCart();
+                var keys = Object.keys(cart);
+                var count = 0;
+                var total = 0;
+
+                keys.forEach(function (id) {
+                    count += cart[id].qty;
+                    total += cart[id].qty * cart[id].price;
+                });
+
+                if (!keys.length) {
+                    list.innerHTML = '';
+                    list.hidden = true;
+                    summary.hidden = true;
+                    empty.hidden = false;
+                } else {
+                    empty.hidden = true;
+                    list.hidden = false;
+                    summary.hidden = false;
+                    list.innerHTML = '';
+                    keys.forEach(function (id) {
+                        list.appendChild(makeRow(id, cart[id]));
+                    });
+                }
+
+                if (summaryCount) summaryCount.textContent = utils.toFa(count);
+                if (summaryTotal) summaryTotal.textContent = utils.formatPrice(total);
+                utils.updateCartCount();
+            }
+
+            list.addEventListener('click', function (e) {
+                var btn = e.target.closest('button[data-act]');
+                if (!btn) return;
+                if (window.ShopAuth && !window.ShopAuth.requireLogin('cart.html')) return;
+                var id = btn.getAttribute('data-id');
+                var act = btn.getAttribute('data-act');
+                var cart = utils.readCart();
+                if (!cart[id]) return;
+
+                if (act === 'plus') cart[id].qty += 1;
+                if (act === 'minus') cart[id].qty -= 1;
+                if (act === 'remove') delete cart[id];
+                if (cart[id] && cart[id].qty < 1) delete cart[id];
+
+                utils.saveCart(cart);
+                render();
+                if (act === 'remove') utils.showToast('محصول از سبد حذف شد.');
+            });
+
+            if (checkoutBtn) {
+                checkoutBtn.addEventListener('click', function () {
+                    if (window.ShopAuth && !window.ShopAuth.requireLogin('cart.html')) return;
+                    var ordered = utils.readCart();
+                    var ids = Object.keys(ordered);
+                    if (!ids.length) {
+                        utils.showToast('سبد خرید خالیه.');
+                        return;
+                    }
+                    var total = 0;
+                    var items = ids.map(function (id) {
+                        total += ordered[id].price * ordered[id].qty;
+                        return { name: ordered[id].name, price: ordered[id].price, qty: ordered[id].qty };
+                    });
+                    var orderCode = String(Date.now()).slice(-6);
+                    try {
+                        var orders = JSON.parse(localStorage.getItem('site-orders') || '[]');
+                        if (!Array.isArray(orders)) orders = [];
+                        orders.unshift({
+                            code: orderCode,
+                            date: new Date().toLocaleDateString('fa-IR'),
+                            status: 'تکمیل شده',
+                            items: items,
+                            total: total
+                        });
+                        localStorage.setItem('site-orders', JSON.stringify(orders.slice(0, 20)));
+                    } catch (e) {}
+                    utils.saveCart({});
+                    render();
+                    utils.showToast('سفارش شما ثبت شد! شماره: ' + utils.toFa(orderCode));
+                });
+            }
+
+            window.addEventListener('storage', function (e) {
+                if (!e.key || e.key === utils.CART_KEY) render();
+            });
+
+            render();
+        })();
+    </script>
+</body>
+</html>

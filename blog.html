@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>وبلاگ | یلدا شاپ</title>
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="css/fontawesome/fontawesome.min.css">
+    <link rel="stylesheet" href="css/subpages.css">
+    <script src="js/auth-guard.js"></script>
+</head>
+<body>
+    <!-- Menu -->
+    <header class="site-header">
+        <div class="container">
+            <div class="nav-bar">
+                <div class="brand-group">
+                    <a class="brand-name-link" href="index.html" aria-label="یلدا شاپ">یلدا <span>شاپ</span></a>
+                    <a class="account-btn brand-account" href="account.html" aria-label="حساب کاربری" title="حساب کاربری">
+                        <span class="icon-box" aria-hidden="true"><i class="fas fa-user"></i></span>
+                        <span class="label">حساب کاربری</span>
+                    </a>
+                </div>
+
+                <nav class="desktop-menu" aria-label="منوی اصلی">
+                    <ul class="main-menu">
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="index.html#products">پرفروشترینها</a></li>
+                        <li><a href="index.html#discounts">تخفیفهای ویژه</a></li>
+                        <li><a href="index.html#tools">ابزارآلات</a></li>
+                        <li><a href="tracking.html">پیگیری سفارش</a></li>
+                    </ul>
+                </nav>
+
+                <div class="nav-actions">
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر حالت شب و روز" aria-pressed="true" title="تغییر حالت شب و روز">
+                        <span class="icon-box" aria-hidden="true"><i class="fas fa-sun" id="themeIcon"></i></span>
+                        <span class="label" id="themeLabel">حالت روز</span>
+                    </button>
+                    <a class="cart-btn" href="cart.html" aria-label="سبد خرید" title="سبد خرید">
+                        <span class="icon-box" aria-hidden="true"><i class="fas fa-shopping-cart"></i></span>
+                        <span class="label">سبد خرید</span>
+                        <span class="cart-count" id="cartCount">۰</span>
+                    </a>
+                    <button type="button" class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">
+                        <i class="fas fa-bars" id="menuToggleIcon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mobile-menu" id="mobileMenu">
+                <nav aria-label="منوی موبایل">
+                    <ul class="main-menu">
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="index.html#products">پرفروشترینها</a></li>
+                        <li><a href="index.html#discounts">تخفیفهای ویژه</a></li>
+                        <li><a href="index.html#tools">ابزارآلات</a></li>
+                        <li><a href="tracking.html">پیگیری سفارش</a></li>
+                        <li><a href="cart.html">سبد خرید</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="sub-page">
+        <div class="container">
+            <section class="sub-hero">
+                <div class="sub-hero-inner">
+                    <span class="sub-kicker"><i class="fas fa-pen-nib"></i> وبلاگ یلدا شاپ</span>
+                    <h1>راهنماها و مطالب ابزارآلات</h1>
+                    <p>نوشتههای کوتاه و کاربردی درباره انتخاب ابزار، نگهداری از دستگاهها و ایمنی کارگاه. هر مطلب را بخوان تا خرید بعدیت دقیقتر باشد.</p>
+                    <a class="back-link" href="index.html">بازگشت به فروشگاه <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </section>
+
+            <section class="blog-section" aria-label="مطالب وبلاگ">
+                <div class="blog-toolbar">
+                    <h2 class="blog-toolbar-title">تازهترین مطالب <span>· ۶ مقاله</span></h2>
+                    <div class="blog-filters" role="group" aria-label="دستهبندی مطالب">
+                        <button type="button" class="filter-chip active" data-filter="all">همه</button>
+                        <button type="button" class="filter-chip" data-filter="guide">راهنما</button>
+                        <button type="button" class="filter-chip" data-filter="tools">معرفی ابزار</button>
+                        <button type="button" class="filter-chip" data-filter="safety">ایمنی</button>
+                    </div>
+                </div>
+
+                <div class="blog-grid" id="blogGrid">
+                    <article class="blog-card" id="post-1" data-category="guide">
+                        <div class="blog-thumb">
+                            <img src="https://images.unsplash.com/photo-1590635023142-73c3d34f2805?auto=format&amp;fit=crop&amp;w=900&amp;h=560&amp;q=80" alt="دریل شارژی روی میز کارگاه" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=900&amp;h=560&amp;q=80'">
+                            <span class="blog-cat">راهنما</span>
+                        </div>
+                        <div class="blog-body">
+                            <div class="blog-meta"><span><i class="fas fa-calendar"></i> ۱۲ آذر ۱۴۰۴</span><span><i class="fas fa-clock"></i> ۵ دقیقه</span></div>
+                            <h2>راهنمای انتخاب دریل شارژی مناسب کارگاه</h2>
+                            <p>گشتاور، ظرفیت باتری و وزن؛ سه عاملی که تعیین میکنند کدام دریل برای کار تو ساخته شده است.</p>
+                            <p class="blog-extra" hidden>برای کارهای سبک خانگی یک دریل ۱۲ ولت کافی است، اما سوراخکاری مداوم روی فلز و چوب سخت به مدل ۱۸ ولت با باتری لیتیومی و گیربکس دو سرعته نیاز دارد. همیشه به کیفیت باتری و وجود شارژر سریع توجه کن.</p>
+                            <a class="blog-more" href="#post-1" data-expand>ادامه مطلب <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card" id="post-2" data-category="guide">
+                        <div class="blog-thumb">
+                            <img src="https://images.unsplash.com/photo-1585569695919-db237e7cc455?auto=format&amp;fit=crop&amp;w=900&amp;h=560&amp;q=80" alt="جعبهابزار مرتب شده" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=900&amp;h=560&amp;q=80'">
+                            <span class="blog-cat">راهنما</span>
+                        </div>
+                        <div class="blog-body">
+                            <div class="blog-meta"><span><i class="fas fa-calendar"></i> ۶ آذر ۱۴۰۴</span><span><i class="fas fa-clock"></i> ۴ دقیقه</span></div>
+                            <h2>چگونه یک جعبهابزار حرفهای بچینیم؟</h2>
+                            <p>ابزارهای پراستفاده را در دسترس بگذار و بقیه را بر اساس نوع کار گروهبندی کن تا وقت کمتری صرف پیدا کردنشان شود.</p>
+                            <p class="blog-extra" hidden>یک جعبهابزار خوب سه لایه دارد: ابزارهای پراستفاده روی در، ابزار برقی و باتریها در وسط، و متعلقات کوچک مثل مته و پیچ در کشوهای جدا. برچسبزدن کشوها سادهترین راه برای مرتب ماندن آن است.</p>
+                            <a class="blog-more" href="#post-2" data-expand>ادامه مطلب <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card" id="post-3" data-category="safety">
+                        <div class="blog-thumb">
+                            <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&amp;fit=crop&amp;w=900&amp;h=560&amp;q=80" alt="کلاه و تجهیزات ایمنی کارگاه" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=900&amp;h=560&amp;q=80'">
+                            <span class="blog-cat">ایمنی</span>
+                        </div>
+                        <div class="blog-body">
+                            <div class="blog-meta"><span><i class="fas fa-calendar"></i> ۲۹ آبان ۱۴۰۴</span><span><i class="fas fa-clock"></i> ۶ دقیقه</span></div>
+                            <h2>ایمنی در کارگاه؛ از کجا باید شروع کنیم</h2>
+                            <p>عینک، دستکش و کفش ایمنی تنها تجهیزات اتاق نیستند؛ قبل از هر کاری محیط اطرافت را هم بررسی کن.</p>
+                            <p class="blog-extra" hidden>سیمها را از مسیر رفت و آمد دور کن، سطح کار را خشک نگه دار و قبل از تعویض مته یا تیغه، دستگاه را از برق بکش. یک چراغ قوه و جعبه کمکهای اولیه در نزدیکترین نقطه قرار بده.</p>
+                            <a class="blog-more" href="#post-3" data-expand>ادامه مطلب <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card" id="post-4" data-category="tools">
+                        <div class="blog-thumb">
+                            <img src="https://images.unsplash.com/photo-1455165814004-1126a7199f9b?auto=format&amp;fit=crop&amp;w=900&amp;h=560&amp;q=80" alt="دستگاه جوش صنعتی" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=900&amp;h=560&amp;q=80'">
+                            <span class="blog-cat">معرفی ابزار</span>
+                        </div>
+                        <div class="blog-body">
+                            <div class="blog-meta"><span><i class="fas fa-calendar"></i> ۲۱ آبان ۱۴۰۴</span><span><i class="fas fa-clock"></i> ۷ دقیقه</span></div>
+                            <h2>دستگاه جوش؛ آنچه قبل از خرید باید بدانید</h2>
+                            <p>نوع جوشکاری، میزان آمپر و قابلیت حمل، سه نکتهایاند که مشخص میکنند کدام دستگاه مناسب کار شماست.</p>
+                            <p class="blog-extra" hidden>برای کارگاههای کوچک و تعمیرات، دستگاههای inverter به دلیل وزن کم و مصرف برق مناسب گزینه خوبیاند. اگر با ورقهای ضخیم سر و کار دارید، به حداکثر جریان خروجی و سیستم خنککاری دستگاه دقت کنید.</p>
+                            <a class="blog-more" href="#post-4" data-expand>ادامه مطلب <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card" id="post-5" data-category="tools">
+                        <div class="blog-thumb">
+                            <img src="https://images.unsplash.com/photo-1567361808976-260065224468?auto=format&amp;fit=crop&amp;w=900&amp;h=560&amp;q=80" alt="ابزار اندازهگیری و تراز" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=900&amp;h=560&amp;q=80'">
+                            <span class="blog-cat">معرفی ابزار</span>
+                        </div>
+                        <div class="blog-body">
+                            <div class="blog-meta"><span><i class="fas fa-calendar"></i> ۱۴ آبان ۱۴۰۴</span><span><i class="fas fa-clock"></i> ۵ دقیقه</span></div>
+                            <h2>ابزار اندازهگیری دقیق؛ تراز و متر نواری</h2>
+                            <p>اندازهگیری درست، تفاوت بین یک کار معمولی و کار حرفهای است؛ تراز و متر نواری اولین قدماند.</p>
+                            <p class="blog-extra" hidden>تراز حبابی را روی سطح تمیز بگذار و آن را نچرخان تا خطا کاهش یابد. برای متر نواری هم قفل محکم و نوک فلزی ضخیم را انتخاب کن که هنگام اندازهگیری خم نشود.</p>
+                            <a class="blog-more" href="#post-5" data-expand>ادامه مطلب <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card" id="post-6" data-category="guide">
+                        <div class="blog-thumb">
+                            <img src="https://images.unsplash.com/photo-1581166397057-235af2b3c6dd?auto=format&amp;fit=crop&amp;w=900&amp;h=560&amp;q=80" alt="پیچگوشتی حرفهای" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=900&amp;h=560&amp;q=80'">
+                            <span class="blog-cat">راهنما</span>
+                        </div>
+                        <div class="blog-body">
+                            <div class="blog-meta"><span><i class="fas fa-calendar"></i> ۷ آبان ۱۴۰۴</span><span><i class="fas fa-clock"></i> ۴ دقیقه</span></div>
+                            <h2>نگهداری از ابزار برقی؛ عمر دستگاه را بیشتر کنید</h2>
+                            <p>تمیز کردن بهموقع دریچهها، شارژ اصولی باتری و نگهداری در جای خشک، سادهترین راههای دوام بیشتر ابزارند.</p>
+                            <p class="blog-extra" hidden>پس از هر کار، گرد و غبار را با هوای فشرده از موتور و دریچهها خارج کن. باتریها را نیمهشارژ در جای خشک نگه دار و هر چند ماه یک بار آنها را شارژ کامل کن تا سلولها از بین نروند.</p>
+                            <a class="blog-more" href="#post-6" data-expand>ادامه مطلب <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Premium final footer -->
+    <footer class="site-footer" id="siteFooter">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a class="footer-brand" href="index.html" aria-label="یلدا شاپ">
+                        <span class="brand-mark" aria-hidden="true"><i class="fas fa-seedling"></i></span>
+                        <span class="brand-name">یلدا <span>شاپ</span></span>
+                    </a>
+                    <p class="footer-desc">فروشگاه ابزارآلات و تجهیزات صنعتی یلدا شاپ؛ جایی برای انتخاب دریل، دستگاه جوش، ابزار دستی و متعلقات حرفهای با تمرکز بر کیفیت، دوام و خریدی ساده.</p>
+                    <div class="footer-ornaments" aria-hidden="true"><i></i><span></span><i></i><span></span><i></i></div>
+                </div>
+                <nav class="footer-nav" aria-label="لینکهای سریع فوتر">
+                    <h2 class="footer-col-title">دسترسی سریع</h2>
+                    <ul class="footer-links">
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="index.html#products">محصولات</a></li>
+                        <li><a href="blog.html">وبلاگ</a></li>
+                        <li><a href="privacy.html">حریم خصوصی</a></li>
+                        <li><a href="tracking.html">پیگیری سفارش</a></li>
+                    </ul>
+                </nav>
+                <section class="footer-blog" aria-labelledby="footerBlogTitle">
+                    <h2 class="footer-col-title" id="footerBlogTitle">آخرین مطالب وبلاگ</h2>
+                    <ul class="footer-blog-list">
+                        <li>
+                            <a class="footer-post" href="blog.html#post-1">
+                                <img src="https://images.unsplash.com/photo-1590635023142-73c3d34f2805?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70" alt="دریل شارژی" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70'">
+                                <span>راهنمای انتخاب دریل شارژی مناسب کارگاه</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-post" href="blog.html#post-2">
+                                <img src="https://images.unsplash.com/photo-1585569695919-db237e7cc455?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70" alt="جعبه ابزار" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70'">
+                                <span>چگونه یک جعبهابزار حرفهای بچینیم؟</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-post" href="blog.html#post-3">
+                                <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70" alt="تجهیزات ایمنی" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70'">
+                                <span>ایمنی در کارگاه؛ از کجا باید شروع کنیم</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <a class="footer-blog-more" href="blog.html">مشاهده همه مطالب وبلاگ <i class="fas fa-arrow-left"></i></a>
+                </section>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© <span id="footerYear"></span> <strong>یلدا شاپ</strong> — تمام حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/subpages.js"></script>
+    <script>
+        (function () {
+            var chips = document.querySelectorAll('.filter-chip');
+            var cards = document.querySelectorAll('.blog-card');
+            chips.forEach(function (chip) {
+                chip.addEventListener('click', function () {
+                    chips.forEach(function (c) { c.classList.remove('active'); });
+                    chip.classList.add('active');
+                    var filter = chip.getAttribute('data-filter');
+                    cards.forEach(function (card) {
+                        card.classList.toggle('is-hidden', filter !== 'all' && card.getAttribute('data-category') !== filter);
+                    });
+                });
+            });
+
+            document.querySelectorAll('[data-expand]').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var card = link.closest('.blog-card');
+                    if (!card) return;
+                    var extra = card.querySelector('.blog-extra');
+                    if (!extra) return;
+                    var opening = extra.hidden;
+                    extra.hidden = !opening;
+                    link.innerHTML = (opening ? 'بستن مطلب ' : 'ادامه مطلب ') + '<i class="fas fa-arrow-left"></i>';
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
