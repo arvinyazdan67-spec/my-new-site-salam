@@ -1,11 +1,11 @@
 /* Shared styles for the blog and cart pages of یلدا شاپ */
 @font-face {
     font-family: "Morabba";
-    src: url("../fonts/Morabba-Medium.woff2");
+    src: url("Morabba-Medium.woff2");
 }
 @font-face {
     font-family: "Dana";
-    src: url("../fonts/DanaFaNum-Regular.woff2");
+    src: url("DanaFaNum-Regular.woff2");
 }
 
 :root {
