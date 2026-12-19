@@ -1,0 +1,2774 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>یلدا شاپ | فروشگاه ابزارآلات</title>
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="css/fontawesome/fontawesome.min.css">
+    <style>
+        @font-face {
+            font-family: "Morabba";
+            src: url("fonts/Morabba-Medium.woff2");
+        }
+        @font-face {
+            font-family: "Dana";
+            src: url("fonts/DanaFaNum-Regular.woff2");
+        }
+
+        :root {
+            --bg: #101010;
+            --surface: #1a1a1a;
+            --surface-2: #202020;
+            --text: #f5f0e5;
+            --muted: #b8b1a3;
+            --border: #2d2a24;
+            --gold: #d4af37;
+            --gold-hover: #e6c65a;
+            --gold-soft: rgba(212, 175, 55, 0.12);
+            --header-bg: rgba(16, 16, 16, 0.94);
+            --price: #8fd18f;
+            --old-price: #8c8578;
+            --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+        }
+
+        html[data-theme="day"] {
+            --bg: #fbf7f1;
+            --surface: #ffffff;
+            --surface-2: #f6efe5;
+            --text: #2f2a24;
+            --muted: #6f675d;
+            --border: #e6ddd0;
+            --gold: #b8921f;
+            --gold-hover: #9c7812;
+            --gold-soft: rgba(184, 146, 31, 0.1);
+            --header-bg: rgba(251, 247, 241, 0.96);
+            --price: #2f8f4f;
+            --old-price: #9a9185;
+            --shadow: 0 18px 45px rgba(120, 90, 40, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        #products,
+        #discounts,
+        #tools {
+            scroll-margin-top: 100px;
+        }
+
+        body {
+            font-family: "Dana", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Stop Bootstrap's blue link hover/active colour everywhere */
+        a:hover,
+        a:active {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ::selection {
+            background: rgba(212, 175, 55, .35);
+            color: var(--text);
+        }
+
+        button {
+            font-family: "Dana", sans-serif;
+        }
+
+        /* ---------- PREMIUM INDUSTRIAL STORIES ---------- */
+        .stories-section {
+            position: relative;
+            padding: 46px 0 52px;
+            color: #f4f6f7;
+            background:
+                radial-gradient(circle at 12% 12%, rgba(255, 122, 26, .22), transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(125, 133, 141, .18), transparent 46%),
+                linear-gradient(160deg, #191c20 0%, #0d0f11 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+            overflow: hidden;
+        }
+
+        .stories-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, .028) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, .028) 1px, transparent 1px);
+            background-size: 38px 38px;
+            -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.75), transparent);
+            mask-image: linear-gradient(180deg, rgba(0,0,0,.75), transparent);
+            pointer-events: none;
+        }
+
+        .stories-section .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .stories-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .stories-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffb15c;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            margin-bottom: 12px;
+        }
+
+        .stories-eyebrow::before {
+            content: "";
+            width: 26px;
+            height: 2px;
+            background: linear-gradient(90deg, #ff7a1a, #ffc071);
+            border-radius: 2px;
+        }
+
+        .stories-head h2 {
+            font-family: "Morabba", sans-serif;
+            font-size: clamp(25px, 3.4vw, 38px);
+            line-height: 1.45;
+            margin: 0 0 8px;
+            color: #f7f8f9;
+        }
+
+        .stories-head p {
+            margin: 0;
+            max-width: 640px;
+            color: #9ba4ad;
+            font-size: 14px;
+            line-height: 1.95;
+        }
+
+        .stories-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 15px;
+            border: 1px solid rgba(255, 122, 26, .35);
+            border-radius: 999px;
+            background: rgba(255, 122, 26, .08);
+            color: #ffb15c;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .stories-rail-wrap {
+            position: relative;
+        }
+
+        .stories-rail {
+            display: flex;
+            gap: 22px;
+            overflow-x: auto;
+            padding: 10px 28px 18px;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .stories-rail::-webkit-scrollbar {
+            display: none;
+        }
+
+        .rail-nav {
+            position: absolute;
+            top: 52%;
+            z-index: 3;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 178, 92, .38);
+            background: rgba(11, 13, 15, .82);
+            color: #ffb15c;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transform: translateY(-50%);
+            box-shadow: 0 8px 20px rgba(0,0,0,.4);
+            transition: all .2s ease;
+        }
+
+        .rail-nav:hover:not(:disabled),
+        .rail-nav:focus-visible {
+            background: #ff7a1a;
+            border-color: #ff7a1a;
+            color: #120c05;
+            outline: none;
+        }
+
+        .rail-nav:disabled {
+            opacity: .28;
+            cursor: not-allowed;
+        }
+
+        .rail-nav.prev { right: 0; }
+        .rail-nav.next { left: 0; }
+
+        .story-avatar {
+            appearance: none;
+            -webkit-appearance: none;
+            border: 0;
+            background: transparent;
+            padding: 0;
+            flex: 0 0 auto;
+            width: 112px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            scroll-snap-align: start;
+            animation: storyIn .6s both;
+        }
+
+        .story-avatar:nth-child(1) { animation-delay: .04s; }
+        .story-avatar:nth-child(2) { animation-delay: .09s; }
+        .story-avatar:nth-child(3) { animation-delay: .14s; }
+        .story-avatar:nth-child(4) { animation-delay: .19s; }
+        .story-avatar:nth-child(5) { animation-delay: .24s; }
+        .story-avatar:nth-child(6) { animation-delay: .29s; }
+        .story-avatar:nth-child(7) { animation-delay: .34s; }
+        .story-avatar:nth-child(8) { animation-delay: .39s; }
+        .story-avatar:nth-child(9) { animation-delay: .44s; }
+        .story-avatar:nth-child(10) { animation-delay: .49s; }
+        .story-avatar:nth-child(11) { animation-delay: .54s; }
+        .story-avatar:nth-child(12) { animation-delay: .59s; }
+        .story-avatar:nth-child(13) { animation-delay: .64s; }
+        .story-avatar:nth-child(14) { animation-delay: .69s; }
+        .story-avatar:nth-child(15) { animation-delay: .74s; }
+        .story-avatar:nth-child(16) { animation-delay: .79s; }
+        .story-avatar:nth-child(17) { animation-delay: .84s; }
+        .story-avatar:nth-child(18) { animation-delay: .89s; }
+
+        .story-thumb {
+            position: relative;
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            padding: 3px;
+            background: conic-gradient(from 210deg, #ff7a1a, #ffc071, #7d858d, #ff7a1a);
+            box-shadow: 0 12px 30px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.08);
+            transition: transform .35s ease, box-shadow .35s ease;
+        }
+
+        .story-thumb::before {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border: 3px solid #101214;
+            border-radius: 50%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .story-thumb img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            background: #20242a;
+        }
+
+        .story-avatar:hover .story-thumb,
+        .story-avatar:focus-visible .story-thumb {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 0 26px rgba(255,122,26,.3);
+        }
+
+        .story-avatar:focus-visible {
+            outline: none;
+        }
+
+        .story-avatar:focus-visible .story-thumb {
+            box-shadow: 0 0 0 3px #ffb15c, 0 18px 40px rgba(0,0,0,.55);
+        }
+
+        .story-label {
+            max-width: 112px;
+            color: #d7dde2;
+            font-size: 12px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .story-count {
+            color: #7f8992;
+            font-size: 10px;
+            letter-spacing: .14em;
+        }
+
+        @keyframes storyIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        /* ---------- FULL-SCREEN STORY VIEWER ---------- */
+        .story-viewer {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .story-viewer[hidden] {
+            display: none !important;
+        }
+
+        .viewer-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(4, 6, 8, .86);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            animation: viewerFade .25s ease both;
+        }
+
+        .viewer-shell {
+            position: relative;
+            width: min(430px, 100%);
+            height: min(860px, calc(100vh - 36px));
+            background: #0b0d0f;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: 0 40px 90px rgba(0,0,0,.65);
+            display: flex;
+            flex-direction: column;
+            animation: viewerIn .32s cubic-bezier(.2,.8,.2,1) both;
+        }
+
+        .viewer-top {
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 36px 18px 34px;
+            background: linear-gradient(180deg, rgba(0,0,0,.68), transparent);
+            pointer-events: none;
+        }
+
+        .viewer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-family: "Morabba", sans-serif;
+            font-size: 14px;
+            color: #f6f7f8;
+        }
+
+        .viewer-mark {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ff7a1a, #ffc071);
+            color: #120c05;
+            font-size: 12px;
+        }
+
+        .viewer-close {
+            pointer-events: auto;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.18);
+            background: rgba(0,0,0,.38);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+
+        .viewer-close:hover {
+            background: #ff7a1a;
+            border-color: #ff7a1a;
+            color: #120c05;
+            transform: rotate(90deg);
+        }
+
+        .viewer-close:focus-visible,
+        .viewer-nav:focus-visible,
+        .viewer-cta:focus-visible {
+            outline: 2px solid #ffb15c;
+            outline-offset: 3px;
+        }
+
+        .viewer-progress {
+            position: absolute;
+            top: 15px;
+            right: 18px;
+            left: 18px;
+            z-index: 6;
+            display: flex;
+            gap: 5px;
+        }
+
+        .progress-segment {
+            flex: 1;
+            height: 3px;
+            border-radius: 999px;
+            background: rgba(255,255,255,.26);
+            overflow: hidden;
+        }
+
+        .progress-segment i {
+            display: block;
+            height: 100%;
+            width: 0;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #ffb15c, #ff7a1a);
+        }
+
+        .viewer-stage {
+            position: relative;
+            flex: 1;
+            overflow: hidden;
+            background: #111;
+        }
+
+        .viewer-stage > img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity .32s ease;
+        }
+
+        .viewer-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,.38) 0%, transparent 30%, rgba(0,0,0,.28) 52%, rgba(0,0,0,.94) 100%);
+            pointer-events: none;
+        }
+
+        .viewer-content {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 3;
+            padding: 26px 24px 30px;
+            color: #fff;
+        }
+
+        .viewer-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: rgba(255,122,26,.18);
+            border: 1px solid rgba(255,178,92,.4);
+            color: #ffc071;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .viewer-content h3 {
+            font-family: "Morabba", sans-serif;
+            font-size: 30px;
+            line-height: 1.4;
+            margin: 0 0 10px;
+            color: #fff;
+        }
+
+        .viewer-content p {
+            margin: 0 0 18px;
+            font-size: 13px;
+            line-height: 1.95;
+            color: rgba(255,255,255,.82);
+        }
+
+        .viewer-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 18px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ff7a1a, #ffb15c);
+            color: #120c05;
+            font-size: 13px;
+            font-weight: 700;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .viewer-cta:hover {
+            color: #120c05;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(255,122,26,.35);
+        }
+
+        .viewer-nav {
+            position: absolute;
+            top: 50%;
+            z-index: 4;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.2);
+            background: rgba(8,10,12,.52);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transform: translateY(-50%) scale(1);
+            opacity: 1;
+            transition: all .2s ease;
+        }
+
+        .viewer-nav:hover,
+        .viewer-nav:focus-visible {
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .viewer-nav.prev { right: 12px; }
+        .viewer-nav.next { left: 12px; }
+
+        .viewer-nav:hover {
+            background: #ff7a1a;
+            border-color: #ff7a1a;
+            color: #120c05;
+        }
+
+        .viewer-foot {
+            position: relative;
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 18px;
+            background: #0b0d0f;
+            border-top: 1px solid rgba(255,255,255,.08);
+            color: #8d959d;
+            font-size: 11px;
+        }
+
+        .viewer-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        html.story-open,
+        body.story-open {
+            overflow: hidden;
+        }
+
+        @keyframes viewerFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes viewerIn {
+            from { opacity: 0; transform: translateY(18px) scale(.97); }
+            to { opacity: 1; transform: none; }
+        }
+
+        @media (max-width: 767.98px) {
+            .stories-section { padding: 38px 0 44px; }
+            .stories-head { align-items: flex-start; }
+            .stories-meta { font-size: 12px; }
+            .stories-rail { gap: 14px; }
+            .story-avatar { width: 92px; }
+            .story-thumb { width: 86px; height: 86px; }
+            .story-label { font-size: 11px; max-width: 92px; }
+            .viewer-shell { width: 100%; height: calc(100vh - 20px); border-radius: 20px; }
+            .viewer-nav { opacity: 1; transform: translateY(-50%) scale(1); }
+            .viewer-content h3 { font-size: 26px; }
+        }
+
+        @media (hover: none) {
+            .viewer-nav { opacity: 1; transform: translateY(-50%) scale(1); }
+        }
+
+        /* ---------- MENU ---------- */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .nav-bar {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 12px 0;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .brand-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .brand-name-link {
+            font-family: "Morabba", sans-serif;
+            font-size: 26px;
+            line-height: 1;
+            color: var(--text);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .brand-name-link span {
+            color: var(--gold);
+        }
+
+        .brand-mark {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #d4af37, #9b6a2f);
+            color: #16130f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .brand-name {
+            font-family: "Morabba", sans-serif;
+            font-size: 26px;
+            line-height: 1;
+            color: var(--text);
+        }
+
+        .brand-name span {
+            color: var(--gold);
+        }
+
+        .main-menu {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-menu a {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 10px;
+            color: var(--muted);
+            font-size: 14px;
+            white-space: nowrap;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .main-menu a:hover,
+        .main-menu a.active {
+            color: var(--gold);
+            background: var(--gold-soft);
+        }
+
+        .main-menu a.active {
+            font-weight: 700;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle,
+        .cart-btn,
+        .account-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 9px 14px;
+            font-size: 14px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .theme-toggle:hover,
+        .cart-btn:hover,
+        .account-btn:hover {
+            border-color: rgba(212, 175, 55, 0.45);
+            color: var(--gold);
+        }
+
+        .account-btn.active-account {
+            border-color: rgba(212, 175, 55, 0.45);
+            color: var(--gold);
+        }
+
+        .theme-toggle:focus-visible,
+        .cart-btn:focus-visible,
+        .account-btn:focus-visible,
+        .menu-toggle:focus-visible,
+        .main-menu a:focus-visible,
+        .qty-btn:focus-visible,
+        .add-btn:focus-visible,
+        .filter-chip:focus-visible,
+        .checkout-btn:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        .icon-box {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: var(--gold-soft);
+            color: var(--gold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .cart-count {
+            min-width: 22px;
+            height: 22px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: var(--gold);
+            color: #15110a;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--surface);
+            color: var(--text);
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .mobile-menu {
+            display: none;
+            padding: 0 0 16px 0;
+        }
+
+        .mobile-menu.open {
+            display: block;
+        }
+
+        .mobile-menu .main-menu {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 4px;
+            padding-top: 6px;
+            border-top: 1px solid var(--border);
+        }
+
+        .mobile-menu .main-menu a {
+            display: block;
+            padding: 12px 10px;
+        }
+
+        @media (max-width: 991.98px) {
+            .desktop-menu { display: none; }
+            .menu-toggle { display: inline-flex; }
+        }
+
+        @media (min-width: 992px) {
+            .mobile-menu { display: none !important; }
+        }
+
+        /* ---------- PAGE CONTENT (aligned with the menu container) ---------- */
+        .page-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Special model: promo strip */
+        .promo-strip {
+            margin-top: 26px;
+            border-radius: 22px;
+            padding: 26px 28px;
+            background: linear-gradient(135deg, rgba(212,175,55,.94), rgba(154,106,47,.94));
+            color: #171208;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-strip h1 {
+            font-family: "Morabba", sans-serif;
+            font-size: clamp(24px, 4vw, 38px);
+            margin: 0 0 8px 0;
+            line-height: 1.4;
+        }
+
+        .promo-strip p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 620px;
+        }
+
+        .promo-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0,0,0,.16);
+            border: 1px solid rgba(0,0,0,.18);
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .promo-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #171208;
+            color: #f6df9a;
+            border: 1px solid #171208;
+            border-radius: 14px;
+            padding: 13px 22px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform .2s ease, background .2s ease;
+        }
+
+        .promo-btn:hover {
+            color: #f6df9a;
+            transform: translateY(-2px);
+            background: #0e0a04;
+        }
+
+        .products-section {
+            padding: 46px 0 70px;
+        }
+
+        .section-head {
+            margin-bottom: 26px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 22px;
+            height: 2px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        .section-head h2 {
+            font-family: "Morabba", sans-serif;
+            font-size: clamp(25px, 4vw, 36px);
+            margin: 0 0 8px 0;
+            line-height: 1.5;
+            color: var(--text);
+        }
+
+        .section-head p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .filter-chip {
+            background: var(--surface);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 9px 16px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+
+        .filter-chip:hover,
+        .filter-chip.active {
+            color: var(--gold);
+            border-color: rgba(212, 175, 55, 0.5);
+            background: var(--gold-soft);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow);
+            transition: transform .25s ease, border-color .25s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        /* Special featured model */
+        .product-card.featured {
+            grid-column: span 2;
+            flex-direction: row;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            background:
+                radial-gradient(circle at 15% 20%, var(--gold-soft), transparent 55%),
+                var(--surface);
+        }
+
+        .product-media {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: var(--surface-2);
+            flex-shrink: 0;
+        }
+
+        .product-card.featured .product-media {
+            width: 48%;
+            aspect-ratio: auto;
+        }
+
+        /* Product images are bounded by the card, aligned with the menu width. */
+        .product-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .4s ease;
+        }
+
+        .product-card:hover .product-media img {
+            transform: scale(1.04);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--gold);
+            color: #171208;
+            border-radius: 999px;
+            padding: 6px 11px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .product-badge.discount {
+            background: #c85b5b;
+            color: #fff5f2;
+        }
+
+        /* ---------- SPECIAL DISCOUNT MODEL ---------- */
+        .discounts-section {
+            padding-top: 8px;
+            padding-bottom: 18px;
+        }
+
+        .discount-card {
+            border-color: rgba(200, 91, 91, 0.55);
+            background:
+                radial-gradient(circle at 15% 15%, rgba(200, 91, 91, 0.16), transparent 55%),
+                var(--surface);
+        }
+
+        .discount-card:hover {
+            border-color: #e07a7a;
+        }
+
+        .mega-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 3;
+            background: linear-gradient(135deg, #ff7a7a, #b83a3a);
+            color: #fff8f5;
+            font-family: "Morabba", sans-serif;
+            font-size: 20px;
+            line-height: 1;
+            padding: 10px 14px;
+            border-radius: 12px;
+            box-shadow: 0 8px 22px rgba(184, 58, 58, 0.4);
+            transform: rotate(-4deg);
+        }
+
+        .discount-card .price-new {
+            color: #ff8a8a;
+            font-size: 20px;
+        }
+
+        .discount-note {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            background: rgba(200, 91, 91, 0.12);
+            border: 1px solid rgba(200, 91, 91, 0.35);
+            color: #ff9a9a;
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* ---------- TOOLS SECTION (different items, green accent) ---------- */
+        .tools-section {
+            padding-top: 10px;
+            padding-bottom: 46px;
+        }
+
+        .tool-card {
+            border-color: rgba(107, 143, 94, 0.5);
+            background:
+                radial-gradient(circle at 15% 15%, rgba(107, 143, 94, 0.16), transparent 55%),
+                var(--surface);
+        }
+
+        .tool-card:hover {
+            border-color: #a7d095;
+        }
+
+        .tool-card .product-cat {
+            color: #a7d095;
+        }
+
+        .tool-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 3;
+            background: #6b8f5e;
+            color: #10160c;
+            border-radius: 999px;
+            padding: 6px 11px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .tool-card .add-btn {
+            background: #6b8f5e;
+            border-color: #6b8f5e;
+            color: #10160c;
+        }
+
+        .tool-card .add-btn:hover {
+            background: #7fa86f;
+            border-color: #7fa86f;
+        }
+
+        .product-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            flex: 1;
+        }
+
+        .product-card.featured .product-body {
+            padding: 24px;
+            justify-content: center;
+        }
+
+        .product-cat {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .product-title {
+            font-family: "Morabba", sans-serif;
+            font-size: 19px;
+            line-height: 1.5;
+            margin: 0;
+            color: var(--text);
+        }
+
+        .product-card.featured .product-title {
+            font-size: 25px;
+        }
+
+        .product-desc {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .rating .fas {
+            color: var(--gold);
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 2px;
+        }
+
+        .price-new {
+            color: var(--price);
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .price-old {
+            color: var(--old-price);
+            font-size: 13px;
+            text-decoration: line-through;
+        }
+
+        .product-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 6px;
+        }
+
+        .qty {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            overflow: hidden;
+            background: var(--surface-2);
+        }
+
+        .qty-btn {
+            width: 34px;
+            height: 38px;
+            border: 0;
+            background: transparent;
+            color: var(--text);
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .qty-btn:hover {
+            color: var(--gold);
+        }
+
+        .qty-value {
+            min-width: 26px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .add-btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid var(--gold);
+            border-radius: 11px;
+            background: var(--gold);
+            color: #171208;
+            padding: 11px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s ease;
+            white-space: nowrap;
+        }
+
+        .add-btn:hover {
+            background: var(--gold-hover);
+            border-color: var(--gold-hover);
+        }
+
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--muted);
+            border: 1px dashed var(--border);
+            border-radius: 20px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translate(-50%, 20px);
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-size: 13px;
+            z-index: 1200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s ease, transform .25s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        @media (max-width: 991.98px) {
+            .nav-bar { gap: 10px; }
+            .nav-actions { gap: 6px; }
+            .brand-name,
+            .brand-name-link { font-size: 22px; }
+            .brand-mark { width: 40px; height: 40px; }
+            .theme-toggle .label,
+            .cart-btn .label,
+            .account-btn .label { display: none; }
+            .theme-toggle,
+            .cart-btn,
+            .account-btn { padding: 9px 10px; }
+            .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .product-card.featured { grid-column: span 2; }
+        }
+
+        @media (max-width: 767.98px) {
+            .promo-strip { padding: 22px 20px; }
+            .stories-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .product-card.featured { flex-direction: column; }
+            .product-card.featured .product-media { width: 100%; aspect-ratio: 4 / 3; }
+        }
+
+        @media (max-width: 575.98px) {
+            .nav-bar { min-height: 64px; padding: 8px 0; gap: 6px; }
+            .brand,
+            .brand-group { gap: 8px; }
+            .brand-name,
+            .brand-name-link { font-size: 19px; }
+            .brand-mark { width: 36px; height: 36px; font-size: 17px; border-radius: 11px; }
+            .icon-box { width: 26px; height: 26px; font-size: 12px; }
+            .theme-toggle,
+            .cart-btn,
+            .account-btn { gap: 5px; padding: 7px 8px; border-radius: 10px; }
+            .cart-count { min-width: 18px; height: 18px; font-size: 10px; padding: 0 3px; }
+            .menu-toggle { width: 40px; height: 40px; }
+            .promo-strip { flex-direction: column; align-items: flex-start; }
+            .products-grid { grid-template-columns: 1fr; }
+            .product-card.featured { grid-column: span 1; }
+        }
+
+        /* ===== Premium final footer ===== */
+        .site-footer{
+            position:relative;
+            overflow:hidden;
+            background:
+                radial-gradient(ellipse 70% 90% at 50% -20%,rgba(122,20,38,.55),transparent 70%),
+                linear-gradient(180deg,#1a060c 0,#120709 45%,#0d0708 100%);
+            border-top:1px solid rgba(212,175,55,.26);
+            color:#efe6d6;
+        }
+        .site-footer::before{
+            content:"";
+            position:absolute;
+            inset:0;
+            pointer-events:none;
+            background:radial-gradient(circle at 12% 8%,rgba(255,190,90,.07),transparent 32%),radial-gradient(circle at 88% 80%,rgba(255,120,60,.05),transparent 34%);
+        }
+        .site-footer::after{
+            content:"";
+            position:absolute;
+            top:0;
+            left:50%;
+            transform:translateX(-50%);
+            width:min(760px,70%);
+            height:1px;
+            pointer-events:none;
+            background:linear-gradient(90deg,transparent,rgba(212,175,55,.55),transparent);
+        }
+        .footer-inner{
+            position:relative;
+            z-index:1;
+            max-width:1140px;
+            margin:0 auto;
+            padding:44px 24px 22px;
+        }
+        .footer-grid{
+            display:grid;
+            grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1.15fr);
+            gap:32px;
+            align-items:start;
+        }
+        .footer-brand{
+            display:inline-flex;
+            align-items:center;
+            gap:12px;
+            margin-bottom:14px;
+        }
+        .footer-brand .brand-mark{
+            width:42px;
+            height:42px;
+            border-radius:13px;
+            background:linear-gradient(135deg,#d4af37,#9b6a2f);
+            color:#16130f;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:19px;
+            box-shadow:0 8px 20px rgba(0,0,0,.35);
+        }
+        .footer-brand .brand-name{
+            font-family:"Morabba",sans-serif;
+            font-size:24px;
+            line-height:1;
+            color:#f6df9a;
+        }
+        .footer-brand .brand-name span{color:var(--gold)}
+        .footer-desc{
+            max-width:520px;
+            margin:0;
+            font-size:13.5px;
+            line-height:2;
+            color:#c9b8a8;
+        }
+        .footer-ornaments{
+            display:flex;
+            gap:8px;
+            align-items:center;
+            margin-top:18px;
+            color:rgba(212,175,55,.55);
+        }
+        .footer-ornaments i{
+            width:6px;
+            height:6px;
+            border-radius:50%;
+            background:radial-gradient(circle,#f6df9a,#b8860b);
+            box-shadow:0 0 8px rgba(212,175,55,.5);
+        }
+        .footer-ornaments span{
+            height:1px;
+            width:54px;
+            background:linear-gradient(90deg,rgba(212,175,55,.5),transparent);
+        }
+        .footer-col-title{
+            font-family:"Morabba",sans-serif;
+            font-size:16px;
+            color:#f6df9a;
+            margin:0 0 16px;
+            padding-bottom:10px;
+            position:relative;
+        }
+        .footer-col-title::after{
+            content:"";
+            position:absolute;
+            bottom:0;
+            right:0;
+            width:34px;
+            height:2px;
+            background:linear-gradient(90deg,var(--gold),transparent);
+        }
+        .footer-links{
+            list-style:none;
+            margin:0;
+            padding:0;
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:10px 18px;
+        }
+        .footer-links a{
+            display:inline-flex;
+            align-items:center;
+            gap:7px;
+            font-size:13px;
+            color:#c9b8a8;
+            transition:color .25s ease,transform .25s ease;
+        }
+        .footer-links a::before{
+            content:"";
+            width:4px;
+            height:4px;
+            border-radius:50%;
+            background:rgba(212,175,55,.55);
+            transition:transform .25s ease,background .25s ease;
+        }
+        .footer-links a:hover,
+        .footer-links a:focus-visible{
+            color:#f6df9a;
+            transform:translateX(-3px);
+            outline:none;
+        }
+        .footer-links a:hover::before{transform:scale(1.6);background:#f6df9a}
+        .footer-blog{min-width:0}
+        .footer-blog-list{
+            list-style:none;
+            margin:0 0 12px;
+            padding:0;
+            display:grid;
+            gap:8px;
+        }
+        .footer-post{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            padding:7px;
+            border:1px solid rgba(212,175,55,.16);
+            border-radius:12px;
+            background:rgba(255,255,255,.025);
+            transition:border-color .25s ease,background .25s ease,transform .25s ease;
+        }
+        .footer-post img{
+            width:58px;
+            height:52px;
+            border-radius:8px;
+            object-fit:cover;
+            flex-shrink:0;
+            filter:saturate(.85);
+        }
+        .footer-post span{
+            font-size:12.5px;
+            line-height:1.7;
+            color:#d8c7b6;
+            display:-webkit-box;
+            -webkit-line-clamp:2;
+            -webkit-box-orient:vertical;
+            overflow:hidden;
+        }
+        .footer-post:hover{
+            border-color:rgba(212,175,55,.5);
+            background:rgba(212,175,55,.07);
+            transform:translateY(-2px);
+        }
+        .footer-post:hover span{color:#f6df9a}
+        .footer-blog-more{
+            display:inline-flex;
+            align-items:center;
+            gap:7px;
+            font-size:12.5px;
+            font-weight:700;
+            color:#f6df9a;
+        }
+        .footer-blog-more i{font-size:11px;transition:transform .25s ease}
+        .footer-blog-more:hover i{transform:translateX(-4px)}
+        .footer-bottom{
+            position:relative;
+            z-index:1;
+            margin-top:34px;
+            padding-top:18px;
+            border-top:1px solid rgba(212,175,55,.28);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+        }
+        .footer-copyright{
+            margin:0;
+            font-size:12.5px;
+            line-height:1.9;
+            color:#a99a8c;
+        }
+        .footer-copyright strong{color:#e9d6c4;font-weight:600}
+        @media(max-width:900px){
+            .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+            .footer-about{grid-column:1 / -1}
+            .footer-inner{padding:36px 20px 18px}
+        }
+        @media(max-width:560px){
+            .footer-grid{grid-template-columns:1fr;gap:24px}
+            .footer-about{grid-column:auto}
+            .footer-links{gap:9px 12px}
+            .footer-ornaments{display:none}
+        }
+        @media(prefers-reduced-motion:reduce){
+            .footer-links a{transition:none}
+        }
+</style>
+    <script src="js/auth-guard.js"></script>
+</head>
+<body>
+    <!-- Menu -->
+    <header class="site-header">
+        <div class="container">
+            <div class="nav-bar">
+                <div class="brand-group">
+                    <a class="brand-name-link" href="index.html" aria-label="یلدا شاپ">یلدا <span>شاپ</span></a>
+                    <a class="account-btn brand-account" href="account.html" aria-label="حساب کاربری" title="حساب کاربری">
+                        <span class="icon-box" aria-hidden="true"><i class="fas fa-user"></i></span>
+                        <span class="label">حساب کاربری</span>
+                    </a>
+                </div>
+
+                <nav class="desktop-menu" aria-label="منوی اصلی">
+                    <ul class="main-menu">
+                        <li><a class="active" href="#">خانه</a></li>
+                        <li><a href="#products">پرفروشترینها</a></li>
+                        <li><a href="#discounts">تخفیفهای ویژه</a></li>
+                        <li><a href="#tools">ابزارآلات</a></li>
+                        <li><a href="tracking.html">پیگیری سفارش</a></li>
+                    </ul>
+                </nav>
+
+                <div class="nav-actions">
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر حالت شب و روز" aria-pressed="true" title="تغییر حالت شب و روز">
+                        <span class="icon-box" aria-hidden="true"><i class="fas fa-sun" id="themeIcon"></i></span>
+                        <span class="label" id="themeLabel">حالت روز</span>
+                    </button>
+                    <a class="cart-btn" href="cart.html" aria-label="سبد خرید" title="سبد خرید">
+                        <span class="icon-box" aria-hidden="true"><i class="fas fa-shopping-cart"></i></span>
+                        <span class="label">سبد خرید</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <button type="button" class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">
+                        <i class="fas fa-bars" id="menuToggleIcon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mobile-menu" id="mobileMenu">
+                <nav aria-label="منوی موبایل">
+                    <ul class="main-menu">
+                        <li><a class="active" href="#">خانه</a></li>
+                        <li><a href="#products">پرفروشترینها</a></li>
+                        <li><a href="#discounts">تخفیفهای ویژه</a></li>
+                        <li><a href="#products">آجیل و خشکبار</a></li>
+                        <li><a href="#tools">ابزارآلات</a></li>
+                        <li><a href="tracking.html">پیگیری سفارش</a></li>
+                        <li><a href="cart.html">سبد خرید</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page content -->
+    <main class="page-content">
+        <div class="container">
+
+            <!-- Premium industrial stories (replaces the previous story background) -->
+            <section class="stories-section" id="stories" aria-labelledby="storiesTitle">
+                <div class="container">
+                    <div class="stories-head">
+                        <div>
+                            <div class="stories-eyebrow">استوریهای صنعتی</div>
+                            <h2 id="storiesTitle">استوری ابزارآلات حرفه ای</h2>
+                            <p>هر حلقه، یک نگاه نزدیک به ابزاری است که کارهای سخت را آسان میکند. روی هر استوری کلیک کن تا جزئیاتش را ببینی.</p>
+                        </div>
+                        <div class="stories-meta"><i class="fas fa-bolt"></i> ۱۸ استوری از ابزارهای صنعتی</div>
+                    </div>
+
+                    <div class="stories-rail-wrap">
+                        <button type="button" class="rail-nav prev" id="railPrev" aria-label="استوریهای قبلی" disabled><i class="fas fa-chevron-right"></i></button>
+                        <button type="button" class="rail-nav next" id="railNext" aria-label="استوریهای بعدی"><i class="fas fa-chevron-left"></i></button>
+
+                        <div class="stories-rail" id="storiesRail">
+
+                        <button type="button" class="story-avatar" data-img="https://images.unsplash.com/photo-1590635023142-73c3d34f2805?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" data-kicker="ابزار برقی" data-title="دریل شارژی حرفهای" data-text="قدرت، کنترل و آزادی حرکت بدون سیم؛ انتخاب اول برای سوراخکاری سریع و دقیق." data-href="#tools" aria-label="استوری دریل شارژی">
+                            <span class="story-thumb">
+                                <img src="https://images.unsplash.com/photo-1590635023142-73c3d34f2805?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="دریل شارژی" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80'">
+                            </span>
+                            <span class="story-label">دریل شارژی</span>
+                            <span class="story-count">۰۱</span>
+                        </button>
+
+                        <button type="button" class="story-avatar" data-img="https://images.unsplash.com/photo-1734888369502-3e01d4c0a46e?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" data-kicker="ابزار برقی" data-title="سنگ زن صنعتی" data-text="برش و پرداخت فلز با جرقههای کنترلشده؛ ابزاری ضروری برای کارگاههای صنعتی." data-href="#tools" aria-label="استوری سنگ زن">
+                            <span class="story-thumb">
+                                <img src="https://images.unsplash.com/photo-1734888369502-3e01d4c0a46e?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="سنگ زن صنعتی" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80'">
+                            </span>
+                            <span class="story-label">سنگ زن</span>
+                            <span class="story-count">۰۲</span>
+                        </button>
+
+                        <button type="button" class="story-avatar" data-img="https://images.unsplash.com/photo-1615746363486-92cd8c5e0a90?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" data-kicker="ابزار دستی" data-title="مجموعه ابزار حرفهای" data-text="یک ست کامل برای تعمیرات دقیق؛ هر قطعه در جای خودش و همیشه در دسترس." data-href="#tools" aria-label="استوری مجموعه ابزار دستی">
+                            <span class="story-thumb">
+                                <img src="https://images.unsplash.com/photo-1615746363486-92cd8c5e0a90?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="مجموعه ابزار دستی" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80'">
+                            </span>
+                            <span class="story-label">ابزار دستی</span>
+                            <span class="story-count">۰۳</span>
+                        </button>
+
+                        <button type="button" class="story-avatar" data-img="https://images.unsplash.com/photo-1613206485381-b028e578e791?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" data-kicker="ابزار دستی" data-title="آچار و فرانسه" data-text="گیر محکم و اهرم مطمئن؛ برای پیچهایی که هیچ راه دیگری جز نیروی درست ندارند." data-href="#tools" aria-label="استوری آچار">
+                            <span class="story-thumb">
+                                <img src="https://images.unsplash.com/photo-1613206485381-b028e578e791?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="آچارهای حلقهای" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80'">
+                            </span>
+                            <span class="story-label">آچار</span>
+                            <span class="story-count">۰۴</span>
+                        </button>
+
+                        <button type="button" class="story-avatar" data-img="https://images.unsplash.com/photo-1586864387789-628af9feed72?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" data-kicker="ابزار دستی" data-title="چکش و انبر" data-text="ابزارهای کلاسیک کارگاه؛ ضربهای مطمئن و گیر دقیق، نسل بعد از نسل." data-href="#tools" aria-label="استوری چکش و انبر">
+                            <span class="story-thumb">
+                                <img src="https://images.unsplash.com/photo-1586864387789-628af9feed72?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="چکش صنعتی" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80'">
+                            </span>
+                            <span class="story-label">چکش و انبر</span>
+                            <span class="story-count">۰۵</span>
+                        </button>
+
+                        <button type="button" class="story-avatar" data-img="https://images.unsplash.com/photo-1505855796860-aa05646cbf1f?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" data-kicker="ابزار برقی" data-title="اره دایرهای" data-text="برش تمیز و سریع چوب و فلز؛ وقتی دقت اهمیت دارد، اره دایرهای وسط میآید." data-href="#tools" aria-label="استوری اره دایرهای">
+                            <span class="story-thumb">
+                                <img src="https://images.unsplash.com/photo-1505855796860-aa05646cbf1f?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="اره دایرهای" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80'">
+                            </span>
+                            <span class="story-label">اره دایرهای</span>
+                            <span class="story-count">۰۶</span>
+                        </button>
+
+                        <button type="button" class="story-avatar" data-img="https://images.unsplash.com/photo-1455165814004-1126a7199f9b?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" data-kicker="تجهیزات صنعتی" data-title="دستگاه جوش" data-text="قوس، حرارت و اتصال دائم؛ جوشکاری حرفهای یعنی استحکامی که دیده میشود." data-href="#tools" aria-label="استوری تجهیزات جوشکاری">
+                            <span class="story-thumb">
+                                <img src="https://images.unsplash.com/photo-1455165814004-1126a7199f9b?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="جوشکار صنعتی" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80'">
+                            </span>
+                            <span class="story-label">جوشکاری</span>
+                            <span class="story-count">۰۷</span>
+                        </button>
+
+                        <button type="button" class="story-avatar" data-img="https://images.unsplash.com/photo-1567361808976-260065224468?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" data-kicker="ابزار اندازهگیری" data-title="تراز و ابزار دقیق" data-text="اندازهگیری درست، تفاوت بین کار خوب و کار حرفهای است؛ تراز اولین قدم است." data-href="#tools" aria-label="استوری ابزار اندازهگیری">
+                            <span class="story-thumb">
+                                <img src="https://images.unsplash.com/photo-1567361808976-260065224468?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="تراز صنعتی" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80'">
+                            </span>
+                            <span class="story-label">اندازهگیری</span>
+                            <span class="story-count">۰۸</span>
+                        </button>
+
+                        <button type="button" class="story-avatar" data-img="https://images.unsplash.com/photo-1585569695919-db237e7cc455?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" data-kicker="کارگاه" data-title="جعبه ابزار و کارگاه" data-text="جعبهابزارهای مرتب یعنی زمان کمتر برای پیدا کردن ابزار و زمان بیشتر برای انجام کار." data-href="#tools" aria-label="استوری جعبه ابزار">
+                            <span class="story-thumb">
+                                <img src="https://images.unsplash.com/photo-1585569695919-db237e7cc455?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="جعبه ابزار" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80'">
+                            </span>
+                            <span class="story-label">جعبه ابزار</span>
+                            <span class="story-count">۰۹</span>
+                        </button>
+
+                        <button type="button" class="story-avatar" data-img="https://images.unsplash.com/photo-1716191299980-a6e8827ba10b?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" data-kicker="ماشینآلات صنعتی" data-title="ربات و ماشینآلات صنعتی" data-text="دقت، تکرارپذیری و سرعت؛ ماشینآلات صنعتی استانداردهای جدیدی میسازند." data-href="#tools" aria-label="استوری ماشینآلات صنعتی">
+                            <span class="story-thumb">
+                                <img src="https://images.unsplash.com/photo-1716191299980-a6e8827ba10b?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="ربات صنعتی" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80'">
+                            </span>
+                            <span class="story-label">ماشینآلات</span>
+                            <span class="story-count">۱۰</span>
+                        </button>
+
+                        <button type="button" class="story-avatar" data-img="https://images.unsplash.com/photo-1581166397057-235af2b3c6dd?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" data-kicker="ابزار دستی" data-title="پیچگوشتی حرفهای" data-text="نوک مقاوم و دسته خوشدست؛ برای باز و بسته کردن پیچها در فضاهای تنگ." data-href="#tools" aria-label="استوری پیچگوشتی">
+                            <span class="story-thumb">
+                                <img src="https://images.unsplash.com/photo-1581166397057-235af2b3c6dd?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="پیچگوشتی" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80'">
+                            </span>
+                            <span class="story-label">پیچگوشتی</span>
+                            <span class="story-count">۱۱</span>
+                        </button>
+
+                        <button type="button" class="story-avatar" data-img="https://images.unsplash.com/photo-1586374579231-32db331d5b19?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" data-kicker="ابزار دستی" data-title="انبر دستی" data-text="گیر محکم و برش تمیز سیم؛ یک ابزار کوچک با صدها کاربرد." data-href="#tools" aria-label="استوری انبر">
+                            <span class="story-thumb">
+                                <img src="https://images.unsplash.com/photo-1586374579231-32db331d5b19?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="انبر" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80'">
+                            </span>
+                            <span class="story-label">انبر</span>
+                            <span class="story-count">۱۲</span>
+                        </button>
+
+                        <button type="button" class="story-avatar" data-img="https://images.unsplash.com/photo-1551868561-7b006235bf22?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" data-kicker="متعلقات ابزار" data-title="مته فلز" data-text="سوراخکاری دقیق و تمیز فلز؛ کیفیتی که در هر سوراخ دیده میشود." data-href="#tools" aria-label="استوری مته فلز">
+                            <span class="story-thumb">
+                                <img src="https://images.unsplash.com/photo-1551868561-7b006235bf22?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="مته فلز" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80'">
+                            </span>
+                            <span class="story-label">مته فلز</span>
+                            <span class="story-count">۱۳</span>
+                        </button>
+
+                        <button type="button" class="story-avatar" data-img="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" data-kicker="ایمنی کار" data-title="تجهیزات ایمنی" data-text="کلاه، عینک و دستکش استاندارد؛ ایمنی اولین شرط هر کار حرفهای است." data-href="#tools" aria-label="استوری تجهیزات ایمنی">
+                            <span class="story-thumb">
+                                <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="تجهیزات ایمنی" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80'">
+                            </span>
+                            <span class="story-label">ایمنی</span>
+                            <span class="story-count">۱۴</span>
+                        </button>
+
+                        <button type="button" class="story-avatar" data-img="https://images.unsplash.com/photo-1559647746-9b2f216d2dc3?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" data-kicker="ابزار اندازهگیری" data-title="متر نواری" data-text="اندازهگیری سریع تا چند متر با قفل محکم و نوار مقاوم." data-href="#tools" aria-label="استوری متر نواری">
+                            <span class="story-thumb">
+                                <img src="https://images.unsplash.com/photo-1559647746-9b2f216d2dc3?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="متر نواری" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80'">
+                            </span>
+                            <span class="story-label">متر نواری</span>
+                            <span class="story-count">۱۵</span>
+                        </button>
+
+                        <button type="button" class="story-avatar" data-img="https://images.unsplash.com/photo-1426927308491-6380b6a9936f?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" data-kicker="کارگاه" data-title="دیوار ابزار کارگاه" data-text="ابزاری که مرتب بماند، همیشه در دسترس است؛ نظم یعنی سرعت بیشتر در کار." data-href="#tools" aria-label="استوری دیوار ابزار">
+                            <span class="story-thumb">
+                                <img src="https://images.unsplash.com/photo-1426927308491-6380b6a9936f?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="دیوار ابزار" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80'">
+                            </span>
+                            <span class="story-label">دیوار ابزار</span>
+                            <span class="story-count">۱۶</span>
+                        </button>
+
+                        <button type="button" class="story-avatar" data-img="https://images.unsplash.com/photo-1773430273016-630960da6aa7?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" data-kicker="ابزار برقی" data-title="تفنگ میخکوب" data-text="میخکوبی سریع و یکدست با فشار کم؛ مناسب برای پروژههای چوبی و دکوراسیون." data-href="#tools" aria-label="استوری تفنگ میخکوب">
+                            <span class="story-thumb">
+                                <img src="https://images.unsplash.com/photo-1773430273016-630960da6aa7?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="تفنگ میخکوب" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80'">
+                            </span>
+                            <span class="story-label">میخکوب</span>
+                            <span class="story-count">۱۷</span>
+                        </button>
+
+                        <button type="button" class="story-avatar" data-img="https://images.unsplash.com/photo-1560801124-4a95dc193b94?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" data-kicker="ابزار برقی" data-title="ست ابزار برقی کارگاه" data-text="مجموعهای از ابزارهای برقی برای هر مرحله از پروژه؛ از برش تا پرداخت نهایی." data-href="#tools" aria-label="استوری ست ابزار برقی">
+                            <span class="story-thumb">
+                                <img src="https://images.unsplash.com/photo-1560801124-4a95dc193b94?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="ابزار برقی کارگاه" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80'">
+                            </span>
+                            <span class="story-label">ابزار برقی</span>
+                            <span class="story-count">۱۸</span>
+                        </button>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="promo-strip">
+                <div>
+                    <div class="promo-tag"><i class="fas fa-gift"></i> بسته ویژه</div>
+                    <h1>یه مدل خاص برای خرید ویژه</h1>
+                    <p>محصولات پرفروش و تخفیفدار را در یک صفحه ببین، تعدادشان را مشخص کن و مستقیم از همینجا به سبد خریدت اضافه کن.</p>
+                </div>
+                <a class="promo-btn" href="#products">
+                    <span>دیدن محصولات</span>
+                </a>
+            </section>
+
+            <!-- Discounts section -->
+            <section class="products-section discounts-section" id="discounts">
+                <div class="section-head">
+                    <div class="eyebrow">پیشنهاد ویژه</div>
+                    <h2>تخفیفهای ویژه ۷۰ و ۸۰ درصد</h2>
+                    <p>اینجا همانهاییاند که تخفیفهای بزرگ این بخش را از دست نده.</p>
+                    <div class="discount-note"><i class="fas fa-bolt"></i> محصولات پرفروش بدون تخفیفاند؛ تخفیفهای اصلی اینجاست.</div>
+                </div>
+
+                <div class="products-grid" id="discountsGrid">
+
+                    <article class="product-card discount-card" data-tags="special-discount" data-id="d1" data-name="دریل شارژی پرقدرت" data-price="960000" data-img="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=900&h=700&q=80">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=900&h=700&q=80" alt="دریل شارژی پرقدرت" decoding="async" onerror="this.onerror=null;this.src='https://picsum.photos/seed/deal-drill/900/700'">
+                            <span class="mega-badge">تخفیف ۷۰٪</span>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">تخفیف ویژه</span>
+                            <h3 class="product-title">دریل شارژی پرقدرت</h3>
+                            <p class="product-desc">همان قدرت همیشگی، حالا با تخفیف ۷۰ درصدی ویژه.</p>
+                            <div class="rating"><i class="fas fa-star"></i> ۴٫۹ (۱۲۸ نظر)</div>
+                            <div class="price-row">
+                                <span class="price-new">۹۶۰,۰۰۰ تومان</span>
+                                <span class="price-old">۳,۲۰۰,۰۰۰ تومان</span>
+                            </div>
+                            <div class="product-actions">
+                                <div class="qty">
+                                    <button type="button" class="qty-btn" data-act="minus" aria-label="کاهش تعداد">−</button>
+                                    <span class="qty-value">1</span>
+                                    <button type="button" class="qty-btn" data-act="plus" aria-label="افزایش تعداد">+</button>
+                                </div>
+                                <button type="button" class="add-btn"><i class="fas fa-cart-plus"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card discount-card" data-tags="special-discount" data-id="d2" data-name="جعبه ابزار ۱۲۰ تکه ویژه" data-price="480000" data-img="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=900&h=700&q=80">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=900&h=700&q=80" alt="جعبه ابزار ۱۲۰ تکه ویژه" decoding="async" onerror="this.onerror=null;this.src='https://picsum.photos/seed/deal-box/900/700'">
+                            <span class="mega-badge">تخفیف ۸۰٪</span>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">تخفیف ویژه</span>
+                            <h3 class="product-title">جعبه ابزار ۱۲۰ تکه ویژه</h3>
+                            <p class="product-desc">یک جعبه کامل برای هر کار؛ فقط ۲۰ درصد از قیمت واقعی.</p>
+                            <div class="rating"><i class="fas fa-star"></i> ۴٫۷ (۸۶ نظر)</div>
+                            <div class="price-row">
+                                <span class="price-new">۴۸۰,۰۰۰ تومان</span>
+                                <span class="price-old">۲,۴۰۰,۰۰۰ تومان</span>
+                            </div>
+                            <div class="product-actions">
+                                <div class="qty">
+                                    <button type="button" class="qty-btn" data-act="minus" aria-label="کاهش تعداد">−</button>
+                                    <span class="qty-value">1</span>
+                                    <button type="button" class="qty-btn" data-act="plus" aria-label="افزایش تعداد">+</button>
+                                </div>
+                                <button type="button" class="add-btn"><i class="fas fa-cart-plus"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card discount-card" data-tags="special-discount" data-id="d3" data-name="اره برقی حرفهای" data-price="630000" data-img="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&w=900&h=700&q=80">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&w=900&h=700&q=80" alt="اره برقی حرفهای" decoding="async" onerror="this.onerror=null;this.src='https://picsum.photos/seed/deal-saw/900/700'">
+                            <span class="mega-badge">تخفیف ۷۰٪</span>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">تخفیف ویژه</span>
+                            <h3 class="product-title">اره برقی حرفهای</h3>
+                            <p class="product-desc">برش دقیق و سریع با تخفیف ویژه شب چله.</p>
+                            <div class="rating"><i class="fas fa-star"></i> ۴٫۸ (۶۳ نظر)</div>
+                            <div class="price-row">
+                                <span class="price-new">۶۳۰,۰۰۰ تومان</span>
+                                <span class="price-old">۲,۱۰۰,۰۰۰ تومان</span>
+                            </div>
+                            <div class="product-actions">
+                                <div class="qty">
+                                    <button type="button" class="qty-btn" data-act="minus" aria-label="کاهش تعداد">−</button>
+                                    <span class="qty-value">1</span>
+                                    <button type="button" class="qty-btn" data-act="plus" aria-label="افزایش تعداد">+</button>
+                                </div>
+                                <button type="button" class="add-btn"><i class="fas fa-cart-plus"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card discount-card" data-tags="special-discount" data-id="d4" data-name="چراغ قوه LED قوی" data-price="80000" data-img="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&h=700&q=80">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&h=700&q=80" alt="چراغ قوه LED قوی" decoding="async" onerror="this.onerror=null;this.src='https://picsum.photos/seed/deal-light/900/700'">
+                            <span class="mega-badge">تخفیف ۸۰٪</span>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">تخفیف ویژه</span>
+                            <h3 class="product-title">چراغ قوه LED قوی</h3>
+                            <p class="product-desc">روشنایی مطمئن برای طولانیترین شب سال، با تخفیف ۸۰ درصد.</p>
+                            <div class="rating"><i class="fas fa-star"></i> ۴٫۵ (۳۱ نظر)</div>
+                            <div class="price-row">
+                                <span class="price-new">۸۰,۰۰۰ تومان</span>
+                                <span class="price-old">۴۰۰,۰۰۰ تومان</span>
+                            </div>
+                            <div class="product-actions">
+                                <div class="qty">
+                                    <button type="button" class="qty-btn" data-act="minus" aria-label="کاهش تعداد">−</button>
+                                    <span class="qty-value">1</span>
+                                    <button type="button" class="qty-btn" data-act="plus" aria-label="افزایش تعداد">+</button>
+                                </div>
+                                <button type="button" class="add-btn"><i class="fas fa-cart-plus"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="products-section" id="products">
+                <div class="section-head">
+                    <div class="eyebrow">فروشگاه ابزار</div>
+                    <h2>محصولات پرفروش</h2>
+                    <p>همه عکسها آنلاین هستند و اندازهای متناسب با صفحه دارند؛ دقیقاً همراستای منوی بالا.</p>
+                </div>
+
+                <div class="filters" role="group" aria-label="فیلتر محصولات">
+                    <button type="button" class="filter-chip active" data-filter="all">همه محصولات</button>
+                    <button type="button" class="filter-chip" data-filter="bestseller">پرفروشترینها</button>
+                    <button type="button" class="filter-chip" data-scroll="#discounts">تخفیفهای ویژه ۷۰–۸۰٪</button>
+                    <button type="button" class="filter-chip" data-filter="new">جدید</button>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+
+                    <article class="product-card featured" data-tags="bestseller" data-id="p1" data-name="دریل شارژی ۱۸ ولت حرفهای" data-price="2490000" data-img="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=900&h=700&q=80">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=900&h=700&q=80" alt="دریل شارژی ۱۸ ولت" decoding="async" onerror="this.onerror=null;this.src='https://picsum.photos/seed/prod-drill/900/700'">
+                            <span class="product-badge">پرفروش</span>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">ابزار برقی</span>
+                            <h3 class="product-title">دریل شارژی ۱۸ ولت حرفهای</h3>
+                            <p class="product-desc">قدرت بالا، باتری دوگانه و کیف حمل؛ مناسب برای هر پروژه خانگی یا حرفهای.</p>
+                            <div class="rating"><i class="fas fa-star"></i> ۴٫۹ (۱۲۸ نظر)</div>
+                            <div class="price-row">
+                                <span class="price-new">۲,۴۹۰,۰۰۰ تومان</span>
+                            </div>
+                            <div class="product-actions">
+                                <div class="qty">
+                                    <button type="button" class="qty-btn" data-act="minus" aria-label="کاهش تعداد">−</button>
+                                    <span class="qty-value">1</span>
+                                    <button type="button" class="qty-btn" data-act="plus" aria-label="افزایش تعداد">+</button>
+                                </div>
+                                <button type="button" class="add-btn"><i class="fas fa-cart-plus"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-tags="discount" data-id="p2" data-name="جعبه ابزار ۱۲۰ تکه" data-price="1850000" data-img="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=900&h=700&q=80">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=900&h=700&q=80" alt="جعبه ابزار ۱۲۰ تکه" decoding="async" onerror="this.onerror=null;this.src='https://picsum.photos/seed/prod-box/900/700'">
+                            <span class="product-badge discount">تخفیف ۲۳٪</span>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">ابزار دستی</span>
+                            <h3 class="product-title">جعبه ابزار ۱۲۰ تکه</h3>
+                            <p class="product-desc">مجموعهای کامل از پیچگوشتی، انبردست و آچار در یک جعبه محکم.</p>
+                            <div class="rating"><i class="fas fa-star"></i> ۴٫۷ (۸۶ نظر)</div>
+                            <div class="price-row">
+                                <span class="price-new">۱,۸۵۰,۰۰۰ تومان</span>
+                                <span class="price-old">۲,۴۰۰,۰۰۰ تومان</span>
+                            </div>
+                            <div class="product-actions">
+                                <div class="qty">
+                                    <button type="button" class="qty-btn" data-act="minus" aria-label="کاهش تعداد">−</button>
+                                    <span class="qty-value">1</span>
+                                    <button type="button" class="qty-btn" data-act="plus" aria-label="افزایش تعداد">+</button>
+                                </div>
+                                <button type="button" class="add-btn"><i class="fas fa-cart-plus"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-tags="new" data-id="p3" data-name="آچار فرانسه ۳۰ سانتی" data-price="420000" data-img="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=900&h=700&q=80">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=900&h=700&q=80" alt="آچار فرانسه ۳۰ سانتی" decoding="async" onerror="this.onerror=null;this.src='https://picsum.photos/seed/prod-wrench/900/700'">
+                            <span class="product-badge">جدید</span>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">ابزار دستی</span>
+                            <h3 class="product-title">آچار فرانسه ۳۰ سانتی</h3>
+                            <p class="product-desc">فک گیرا و دسته ضد لغزش برای کارهای دقیق و سنگین.</p>
+                            <div class="rating"><i class="fas fa-star"></i> ۴٫۶ (۴۲ نظر)</div>
+                            <div class="price-row">
+                                <span class="price-new">۴۲۰,۰۰۰ تومان</span>
+                            </div>
+                            <div class="product-actions">
+                                <div class="qty">
+                                    <button type="button" class="qty-btn" data-act="minus" aria-label="کاهش تعداد">−</button>
+                                    <span class="qty-value">1</span>
+                                    <button type="button" class="qty-btn" data-act="plus" aria-label="افزایش تعداد">+</button>
+                                </div>
+                                <button type="button" class="add-btn"><i class="fas fa-cart-plus"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-tags="bestseller" data-id="p4" data-name="اره دیسکی ۱۸۰۰ وات" data-price="1690000" data-img="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&w=900&h=700&q=80">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&w=900&h=700&q=80" alt="اره دیسکی ۱۸۰۰ وات" decoding="async" onerror="this.onerror=null;this.src='https://picsum.photos/seed/prod-saw/900/700'">
+                            <span class="product-badge">پرفروش</span>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">ابزار برقی</span>
+                            <h3 class="product-title">اره دیسکی ۱۸۰۰ وات</h3>
+                            <p class="product-desc">برش تمیز و سریع چوب و فلز با سیستم محافظتی ایمن.</p>
+                            <div class="rating"><i class="fas fa-star"></i> ۴٫۸ (۶۳ نظر)</div>
+                            <div class="price-row">
+                                <span class="price-new">۱,۶۹۰,۰۰۰ تومان</span>
+                            </div>
+                            <div class="product-actions">
+                                <div class="qty">
+                                    <button type="button" class="qty-btn" data-act="minus" aria-label="کاهش تعداد">−</button>
+                                    <span class="qty-value">1</span>
+                                    <button type="button" class="qty-btn" data-act="plus" aria-label="افزایش تعداد">+</button>
+                                </div>
+                                <button type="button" class="add-btn"><i class="fas fa-cart-plus"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-tags="new" data-id="p5" data-name="چراغ قوه LED شارژی" data-price="320000" data-img="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&h=700&q=80">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&h=700&q=80" alt="چراغ قوه LED شارژی" decoding="async" onerror="this.onerror=null;this.src='https://picsum.photos/seed/prod-light/900/700'">
+                            <span class="product-badge">پیشنهاد ویژه</span>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">روشنایی</span>
+                            <h3 class="product-title">چراغ قوه LED شارژی</h3>
+                            <p class="product-desc">نور قوی و باتری بادوام؛ همراه خوبی برای کار در شب و شرایط کم نور.</p>
+                            <div class="rating"><i class="fas fa-star"></i> ۴٫۵ (۳۱ نظر)</div>
+                            <div class="price-row">
+                                <span class="price-new">۳۲۰,۰۰۰ تومان</span>
+                            </div>
+                            <div class="product-actions">
+                                <div class="qty">
+                                    <button type="button" class="qty-btn" data-act="minus" aria-label="کاهش تعداد">−</button>
+                                    <span class="qty-value">1</span>
+                                    <button type="button" class="qty-btn" data-act="plus" aria-label="افزایش تعداد">+</button>
+                                </div>
+                                <button type="button" class="add-btn"><i class="fas fa-cart-plus"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-tags="discount" data-id="p6" data-name="مجموعه پیچگوشتی ۶ تکه" data-price="280000" data-img="https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?auto=format&fit=crop&w=900&h=700&q=80">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?auto=format&fit=crop&w=900&h=700&q=80" alt="مجموعه پیچگوشتی ۶ تکه" decoding="async" onerror="this.onerror=null;this.src='https://picsum.photos/seed/prod-screw/900/700'">
+                            <span class="product-badge discount">تخفیف ۲۲٪</span>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">ابزار دستی</span>
+                            <h3 class="product-title">مجموعه پیچگوشتی ۶ تکه</h3>
+                            <p class="product-desc">دسته ارگونومیک و نوک مقاوم برای استفاده روزمره.</p>
+                            <div class="rating"><i class="fas fa-star"></i> ۴٫۴ (۲۴ نظر)</div>
+                            <div class="price-row">
+                                <span class="price-new">۲۸۰,۰۰۰ تومان</span>
+                                <span class="price-old">۳۶۰,۰۰۰ تومان</span>
+                            </div>
+                            <div class="product-actions">
+                                <div class="qty">
+                                    <button type="button" class="qty-btn" data-act="minus" aria-label="کاهش تعداد">−</button>
+                                    <span class="qty-value">1</span>
+                                    <button type="button" class="qty-btn" data-act="plus" aria-label="افزایش تعداد">+</button>
+                                </div>
+                                <button type="button" class="add-btn"><i class="fas fa-cart-plus"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="empty-state" id="emptyState">محصولی با این فیلتر پیدا نشد.</div>
+            </section>
+
+            <!-- Tools section: completely different items -->
+            <section class="products-section tools-section" id="tools">
+                <div class="section-head">
+                    <div class="eyebrow">ابزارآلات تکمیلی</div>
+                    <h2>چند ابزار متفاوت تر از قبل</h2>
+                    <p>اینها همان چیزهاییاند که توی بخشهای پرفروش و تخفیف نبودند؛ با عکس آنلاین و قابلیت خرید از همین صفحه.</p>
+                </div>
+
+                <div class="products-grid" id="toolsGrid">
+
+                    <article class="product-card tool-card" data-tags="tool" data-id="t1" data-name="متر لیزری ۵۰ متر" data-price="560000" data-img="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&h=700&q=80">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&h=700&q=80" alt="متر لیزری ۵۰ متر" decoding="async" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tool-t1/900/700'">
+                            <span class="tool-badge">ابزار دقیق</span>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">اندازهگیری</span>
+                            <h3 class="product-title">متر لیزری ۵۰ متر</h3>
+                            <p class="product-desc">اندازهای سریع و دقیق، حافظه ذخیره و نمایشگر روشن.</p>
+                            <div class="rating"><i class="fas fa-star"></i> ۴٫۸ (۵۴ نظر)</div>
+                            <div class="price-row"><span class="price-new">۵۶۰,۰۰۰ تومان</span></div>
+                            <div class="product-actions">
+                                <div class="qty">
+                                    <button type="button" class="qty-btn" data-act="minus" aria-label="کاهش تعداد">−</button>
+                                    <span class="qty-value">1</span>
+                                    <button type="button" class="qty-btn" data-act="plus" aria-label="افزایش تعداد">+</button>
+                                </div>
+                                <button type="button" class="add-btn"><i class="fas fa-cart-plus"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card tool-card" data-tags="tool" data-id="t2" data-name="تراز لیزری ۳ خط" data-price="1280000" data-img="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=900&h=700&q=80">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=900&h=700&q=80" alt="تراز لیزری ۳ خط" decoding="async" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tool-t2/900/700'">
+                            <span class="tool-badge">جدید</span>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">ابزار دقیق</span>
+                            <h3 class="product-title">تراز لیزری ۳ خط</h3>
+                            <p class="product-desc">خطوط واضح و پایه قابل تنظیم برای نصب و ترازکاری دقیق.</p>
+                            <div class="rating"><i class="fas fa-star"></i> ۴٫۷ (۳۸ نظر)</div>
+                            <div class="price-row"><span class="price-new">۱,۲۸۰,۰۰۰ تومان</span></div>
+                            <div class="product-actions">
+                                <div class="qty">
+                                    <button type="button" class="qty-btn" data-act="minus" aria-label="کاهش تعداد">−</button>
+                                    <span class="qty-value">1</span>
+                                    <button type="button" class="qty-btn" data-act="plus" aria-label="افزایش تعداد">+</button>
+                                </div>
+                                <button type="button" class="add-btn"><i class="fas fa-cart-plus"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card tool-card" data-tags="tool" data-id="t3" data-name="انبر پرس هیدرولیک" data-price="420000" data-img="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&h=700&q=80">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&h=700&q=80" alt="انبر پرس هیدرولیک" decoding="async" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tool-t3/900/700'">
+                            <span class="tool-badge">پرفروش ابزار</span>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">ابزار دستی</span>
+                            <h3 class="product-title">انبر پرس هیدرولیک</h3>
+                            <p class="product-desc">فشار بالا با دست کم؛ مناسب برای اتصالات و کارهای سنگین.</p>
+                            <div class="rating"><i class="fas fa-star"></i> ۴٫۶ (۴۱ نظر)</div>
+                            <div class="price-row"><span class="price-new">۴۲۰,۰۰۰ تومان</span></div>
+                            <div class="product-actions">
+                                <div class="qty">
+                                    <button type="button" class="qty-btn" data-act="minus" aria-label="کاهش تعداد">−</button>
+                                    <span class="qty-value">1</span>
+                                    <button type="button" class="qty-btn" data-act="plus" aria-label="افزایش تعداد">+</button>
+                                </div>
+                                <button type="button" class="add-btn"><i class="fas fa-cart-plus"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card tool-card" data-tags="tool" data-id="t4" data-name="مینی اره چوببر" data-price="690000" data-img="https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=900&h=700&q=80">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=900&h=700&q=80" alt="مینی اره چوببر" decoding="async" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tool-t4/900/700'">
+                            <span class="tool-badge">کوچک و کاربردی</span>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">ابزار برقی</span>
+                            <h3 class="product-title">مینی اره چوببر</h3>
+                            <p class="product-desc">سبک، خوشدست و مناسب برای برشهای ظریف و پروژههای کوچک.</p>
+                            <div class="rating"><i class="fas fa-star"></i> ۴٫۵ (۲۷ نظر)</div>
+                            <div class="price-row"><span class="price-new">۶۹۰,۰۰۰ تومان</span></div>
+                            <div class="product-actions">
+                                <div class="qty">
+                                    <button type="button" class="qty-btn" data-act="minus" aria-label="کاهش تعداد">−</button>
+                                    <span class="qty-value">1</span>
+                                    <button type="button" class="qty-btn" data-act="plus" aria-label="افزایش تعداد">+</button>
+                                </div>
+                                <button type="button" class="add-btn"><i class="fas fa-cart-plus"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card tool-card" data-tags="tool" data-id="t5" data-name="سمباده زن برقی ۳۰۰ وات" data-price="520000" data-img="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&h=700&q=80">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&h=700&q=80" alt="سمباده زن برقی ۳۰۰ وات" decoding="async" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tool-t5/900/700'">
+                            <span class="tool-badge">جدید</span>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">ابزار برقی</span>
+                            <h3 class="product-title">سمباده زن برقی ۳۰۰ وات</h3>
+                            <p class="product-desc">پرداخت سطوح چوب و فلز با جمع کردن گرد و غبار و دسته ارگونومیک.</p>
+                            <div class="rating"><i class="fas fa-star"></i> ۴٫۴ (۳۲ نظر)</div>
+                            <div class="price-row"><span class="price-new">۵۲۰,۰۰۰ تومان</span></div>
+                            <div class="product-actions">
+                                <div class="qty">
+                                    <button type="button" class="qty-btn" data-act="minus" aria-label="کاهش تعداد">−</button>
+                                    <span class="qty-value">1</span>
+                                    <button type="button" class="qty-btn" data-act="plus" aria-label="افزایش تعداد">+</button>
+                                </div>
+                                <button type="button" class="add-btn"><i class="fas fa-cart-plus"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card tool-card" data-tags="tool" data-id="t6" data-name="گونیا و خطکش فلزی" data-price="180000" data-img="https://images.unsplash.com/photo-1616423640778-28d1b53229bd?auto=format&fit=crop&w=900&h=700&q=80">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1616423640778-28d1b53229bd?auto=format&fit=crop&w=900&h=700&q=80" alt="گونیا و خطکش فلزی" decoding="async" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tool-t6/900/700'">
+                            <span class="tool-badge">ابزار دقیق</span>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">اندازهگیری</span>
+                            <h3 class="product-title">گونیا و خطکش فلزی</h3>
+                            <p class="product-desc">زوایای دقیق و خط کشی تمیز برای کارهای نجاری و ساختمانی.</p>
+                            <div class="rating"><i class="fas fa-star"></i> ۴٫۳ (۱۹ نظر)</div>
+                            <div class="price-row"><span class="price-new">۱۸۰,۰۰۰ تومان</span></div>
+                            <div class="product-actions">
+                                <div class="qty">
+                                    <button type="button" class="qty-btn" data-act="minus" aria-label="کاهش تعداد">−</button>
+                                    <span class="qty-value">1</span>
+                                    <button type="button" class="qty-btn" data-act="plus" aria-label="افزایش تعداد">+</button>
+                                </div>
+                                <button type="button" class="add-btn"><i class="fas fa-cart-plus"></i> افزودن به سبد</button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+        </div></main>
+
+    <!-- Premium final footer -->
+    <footer class="site-footer" id="siteFooter">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a class="footer-brand" href="#" aria-label="یلدا شاپ">
+                        <span class="brand-mark" aria-hidden="true"><i class="fas fa-seedling"></i></span>
+                        <span class="brand-name">یلدا <span>شاپ</span></span>
+                    </a>
+                    <p class="footer-desc">فروشگاه ابزارآلات و تجهیزات صنعتی یلدا شاپ؛ جایی برای انتخاب دریل، دستگاه جوش، ابزار دستی و متعلقات حرفهای با تمرکز بر کیفیت، دوام و خریدی ساده. مجموعهای از محصولات پرفروش و تخفیفهای ویژه را در یک صفحه ببینید.</p>
+                    <div class="footer-ornaments" aria-hidden="true"><i></i><span></span><i></i><span></span><i></i></div>
+                </div>
+                <nav class="footer-nav" aria-label="لینکهای سریع فوتر">
+                    <h2 class="footer-col-title">دسترسی سریع</h2>
+                    <ul class="footer-links">
+                        <li><a href="#">خانه</a></li>
+                        <li><a href="#products">محصولات</a></li>
+                        <li><a href="blog.html">وبلاگ</a></li>
+                        <li><a href="privacy.html">حریم خصوصی</a></li>
+                        <li><a href="tracking.html">پیگیری سفارش</a></li>
+                    </ul>
+                </nav>
+
+                <section class="footer-blog" aria-labelledby="footerBlogTitle">
+                    <h2 class="footer-col-title" id="footerBlogTitle">آخرین مطالب وبلاگ</h2>
+                    <ul class="footer-blog-list">
+                        <li>
+                            <a class="footer-post" href="blog.html#post-1">
+                                <img src="https://images.unsplash.com/photo-1590635023142-73c3d34f2805?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70" alt="دریل شارژی" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70'">
+                                <span>راهنمای انتخاب دریل شارژی مناسب کارگاه</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-post" href="blog.html#post-2">
+                                <img src="https://images.unsplash.com/photo-1585569695919-db237e7cc455?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70" alt="جعبه ابزار" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70'">
+                                <span>چگونه یک جعبهابزار حرفهای بچینیم؟</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-post" href="blog.html#post-3">
+                                <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70" alt="تجهیزات ایمنی" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&amp;fit=crop&amp;w=160&amp;h=140&amp;q=70'">
+                                <span>ایمنی در کارگاه؛ از کجا باید شروع کنیم</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <a class="footer-blog-more" href="blog.html">مشاهده همه مطالب وبلاگ <i class="fas fa-arrow-left"></i></a>
+                </section>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© <span id="footerYear"></span> <strong>یلدا شاپ</strong> — تمام حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Full-screen story viewer (direct child of body so it stays above the sticky menu) -->
+    <div class="story-viewer" id="storyViewer" role="dialog" aria-modal="true" aria-label="نمایش استوری ابزارآلات" hidden>
+        <div class="viewer-backdrop" data-close-story></div>
+        <div class="viewer-shell">
+            <div class="viewer-progress" id="storyProgress" aria-hidden="true"></div>
+            <div class="viewer-top">
+                <div class="viewer-brand"><span class="viewer-mark"><i class="fas fa-seedling"></i></span> یلدا شاپ | ابزار صنعتی</div>
+                <button type="button" class="viewer-close" id="storyClose" aria-label="بستن استوری"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="viewer-stage" id="viewerStage">
+                <img id="viewerImage" src="" alt="">
+                <div class="viewer-gradient" aria-hidden="true"></div>
+
+                <button type="button" class="viewer-nav prev" id="storyPrev" aria-label="استوری قبل"><i class="fas fa-chevron-right"></i></button>
+                <button type="button" class="viewer-nav next" id="storyNext" aria-label="استوری بعد"><i class="fas fa-chevron-left"></i></button>
+
+                <div class="viewer-content">
+                    <span class="viewer-kicker" id="viewerKicker"></span>
+                    <h3 id="viewerTitle"></h3>
+                    <p id="viewerText"></p>
+                    <a class="viewer-cta" id="viewerCta" href="#tools">دیدن ابزارآلات <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+
+            <div class="viewer-foot">
+                <span id="viewerCounter">۰۱ / ۱۸</span>
+                <span class="viewer-hint"><i class="fas fa-hand-pointer"></i> کشیدن به چپ یا راست برای جابهجایی</span>
+            </div>
+        </div>
+    </div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            /* Theme + mobile menu */
+            var root = document.documentElement;
+            var themeToggle = document.getElementById('themeToggle');
+            var themeIcon = document.getElementById('themeIcon');
+            var themeLabel = document.getElementById('themeLabel');
+            var menuToggle = document.getElementById('menuToggle');
+            var mobileMenu = document.getElementById('mobileMenu');
+            var menuIcon = document.getElementById('menuToggleIcon');
+
+            function applyTheme(theme) {
+                var night = theme === 'night';
+                root.setAttribute('data-theme', theme);
+                if (themeIcon) themeIcon.className = night ? 'fas fa-sun' : 'fas fa-moon';
+                if (themeLabel) themeLabel.textContent = night ? 'حالت روز' : 'حالت شب';
+                if (themeToggle) {
+                    themeToggle.setAttribute('aria-pressed', String(night));
+                    themeToggle.setAttribute('aria-label', night ? 'تغییر به حالت روز' : 'تغییر به حالت شب');
+                }
+            }
+
+            var saved = 'night';
+            try {
+                var stored = localStorage.getItem('site-theme');
+                if (stored === 'day' || stored === 'night') saved = stored;
+            } catch (e) {}
+            applyTheme(saved);
+
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function () {
+                    var next = root.getAttribute('data-theme') === 'night' ? 'day' : 'night';
+                    applyTheme(next);
+                    try { localStorage.setItem('site-theme', next); } catch (e) {}
+                });
+            }
+
+            if (menuToggle && mobileMenu) {
+                menuToggle.addEventListener('click', function () {
+                    var open = mobileMenu.classList.toggle('open');
+                    menuToggle.setAttribute('aria-expanded', String(open));
+                    menuToggle.setAttribute('aria-label', open ? 'بستن منو' : 'باز کردن منو');
+                    if (menuIcon) menuIcon.className = open ? 'fas fa-times' : 'fas fa-bars';
+                });
+                mobileMenu.querySelectorAll('a').forEach(function (a) {
+                    a.addEventListener('click', function () {
+                        mobileMenu.classList.remove('open');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                        if (menuIcon) menuIcon.className = 'fas fa-bars';
+                    });
+                });
+                window.addEventListener('resize', function () {
+                    if (window.innerWidth >= 992) {
+                        mobileMenu.classList.remove('open');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                        if (menuIcon) menuIcon.className = 'fas fa-bars';
+                    }
+                });
+            }
+
+            /* Active menu item */
+            var navLinks = Array.prototype.slice.call(document.querySelectorAll('.main-menu a'));
+            navLinks.forEach(function (link) {
+                link.addEventListener('click', function () {
+                    navLinks.forEach(function (l) { l.classList.remove('active'); });
+                    link.classList.add('active');
+                });
+            });
+
+            /* Filters */
+            var chips = Array.prototype.slice.call(document.querySelectorAll('.filter-chip'));
+            var cards = Array.prototype.slice.call(document.querySelectorAll('.product-card'));
+            var gridCards = Array.prototype.slice.call(document.querySelectorAll('#productsGrid .product-card'));
+            var emptyState = document.getElementById('emptyState');
+
+            chips.forEach(function (chip) {
+                chip.addEventListener('click', function () {
+                    chips.forEach(function (c) { c.classList.remove('active'); });
+                    chip.classList.add('active');
+
+                    var scrollTo = chip.getAttribute('data-scroll');
+                    if (scrollTo) {
+                        var target = document.querySelector(scrollTo);
+                        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        try { history.replaceState(null, '', scrollTo); } catch (e) {}
+                        return;
+                    }
+
+                    var filter = chip.getAttribute('data-filter');
+                    var visible = 0;
+                    gridCards.forEach(function (card) {
+                        var tags = (card.getAttribute('data-tags') || '').split(' ');
+                        var show = filter === 'all' || tags.indexOf(filter) !== -1;
+                        card.style.display = show ? '' : 'none';
+                        if (show) visible++;
+                    });
+                    if (emptyState) emptyState.style.display = visible ? 'none' : 'block';
+                });
+            });
+
+            /* Quantity steppers */
+            cards.forEach(function (card) {
+                var valueEl = card.querySelector('.qty-value');
+                var minus = card.querySelector('[data-act="minus"]');
+                var plus = card.querySelector('[data-act="plus"]');
+
+                if (minus && valueEl) {
+                    minus.addEventListener('click', function () {
+                        var n = parseInt(valueEl.textContent, 10) || 1;
+                        if (n > 1) valueEl.textContent = String(n - 1);
+                    });
+                }
+                if (plus && valueEl) {
+                    plus.addEventListener('click', function () {
+                        var n = parseInt(valueEl.textContent, 10) || 1;
+                        if (n < 20) valueEl.textContent = String(n + 1);
+                    });
+                }
+            });
+
+            /* Cart — saved to localStorage and opened on cart.html */
+            var CART_KEY = 'site-cart';
+            var cart = {};
+            try {
+                var storedCart = JSON.parse(localStorage.getItem(CART_KEY) || '{}');
+                if (storedCart && typeof storedCart === 'object' && !Array.isArray(storedCart)) {
+                    Object.keys(storedCart).forEach(function (id) {
+                        var it = storedCart[id];
+                        if (it && typeof it.qty === 'number' && typeof it.price === 'number') {
+                            cart[id] = {
+                                name: String(it.name || 'محصول'),
+                                price: it.price,
+                                img: String(it.img || ''),
+                                qty: it.qty
+                            };
+                        }
+                    });
+                }
+            } catch (e) {
+                cart = {};
+            }
+
+            function saveCart() {
+                try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
+                updateCartLinks();
+            }
+
+            function updateCartLinks() {
+                var payload = encodeURIComponent(JSON.stringify(cart));
+                var links = document.querySelectorAll('a[href^="cart.html"]');
+                for (var i = 0; i < links.length; i++) {
+                    links[i].href = Object.keys(cart).length ? 'cart.html?cart=' + payload : 'cart.html';
+                }
+            }
+            updateCartLinks();
+
+            var cartCount = document.getElementById('cartCount');
+            var toast = document.getElementById('toast');
+
+            function toFa(n) {
+                var fa = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+                return String(n).replace(/\d/g, function (d) { return fa[d]; });
+            }
+
+            function formatPrice(n) {
+                return toFa(n.toLocaleString('en-US')) + ' تومان';
+            }
+
+            function showToast(msg) {
+                if (!toast) return;
+                toast.textContent = msg;
+                toast.classList.add('show');
+                clearTimeout(showToast._t);
+                showToast._t = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+            }
+
+            function updateCount() {
+                var count = 0;
+                Object.keys(cart).forEach(function (id) { count += cart[id].qty; });
+                if (cartCount) cartCount.textContent = toFa(count);
+            }
+            updateCount();
+
+            cards.forEach(function (card) {
+                var addBtn = card.querySelector('.add-btn');
+                if (!addBtn) return;
+                addBtn.addEventListener('click', function () {
+                    if (window.ShopAuth && !window.ShopAuth.requireLogin('index.html#products')) return;
+                    var valueEl = card.querySelector('.qty-value');
+                    var qty = parseInt(valueEl ? valueEl.textContent : '1', 10) || 1;
+                    var id = card.getAttribute('data-id');
+                    if (!id) return;
+
+                    if (cart[id]) {
+                        cart[id].qty += qty;
+                    } else {
+                        cart[id] = {
+                            name: card.getAttribute('data-name') || 'محصول',
+                            price: parseInt(card.getAttribute('data-price'), 10) || 0,
+                            img: card.getAttribute('data-img') || '',
+                            qty: qty
+                        };
+                    }
+                    saveCart();
+                    updateCount();
+                    showToast('اضافه شد به سبد خرید.');
+                });
+            });
+            /* Stories rail left / right navigation */
+            var storiesRail = document.getElementById('storiesRail');
+            var railPrev = document.getElementById('railPrev');
+            var railNext = document.getElementById('railNext');
+
+            function updateRailNav() {
+                if (!storiesRail) return;
+                var max = Math.max(0, storiesRail.scrollWidth - storiesRail.clientWidth);
+                var pos = Math.abs(storiesRail.scrollLeft);
+                if (railPrev) railPrev.disabled = pos <= 2;
+                if (railNext) railNext.disabled = pos >= max - 2;
+            }
+
+            function scrollRail(dir) {
+                if (!storiesRail) return;
+                storiesRail.scrollBy({ left: dir * storiesRail.clientWidth * 0.8, behavior: 'smooth' });
+            }
+
+            if (railPrev) railPrev.addEventListener('click', function () { scrollRail(1); });
+            if (railNext) railNext.addEventListener('click', function () { scrollRail(-1); });
+            if (storiesRail) {
+                storiesRail.addEventListener('scroll', updateRailNav, { passive: true });
+                window.addEventListener('resize', updateRailNav);
+                requestAnimationFrame(updateRailNav);
+            }
+
+            /* Premium industrial stories viewer */
+            var storyAvatars = Array.prototype.slice.call(document.querySelectorAll('#storiesRail .story-avatar'));
+            var storyViewer = document.getElementById('storyViewer');
+            var viewerStage = document.getElementById('viewerStage');
+            var viewerImage = document.getElementById('viewerImage');
+            var viewerKicker = document.getElementById('viewerKicker');
+            var viewerTitle = document.getElementById('viewerTitle');
+            var viewerText = document.getElementById('viewerText');
+            var viewerCta = document.getElementById('viewerCta');
+            var viewerCounter = document.getElementById('viewerCounter');
+            var storyProgress = document.getElementById('storyProgress');
+            var storyClose = document.getElementById('storyClose');
+            var storyPrev = document.getElementById('storyPrev');
+            var storyNext = document.getElementById('storyNext');
+
+            var STORY_DURATION = 6000;
+            var FALLBACK_IMG = 'https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=720&h=1280&q=80';
+            var storyIndex = 0;
+            var storyElapsed = 0;
+            var storyLastTick = 0;
+            var storyPaused = false;
+            var storyRaf = null;
+            var activeFill = null;
+            var lastFocused = null;
+            var touchStartX = 0;
+            var touchStartY = 0;
+
+            function padFa(n) {
+                return toFa(('0' + n).slice(-2));
+            }
+
+            function buildProgress() {
+                if (!storyProgress) return;
+                storyProgress.innerHTML = '';
+                storyAvatars.forEach(function () {
+                    var seg = document.createElement('span');
+                    seg.className = 'progress-segment';
+                    seg.appendChild(document.createElement('i'));
+                    storyProgress.appendChild(seg);
+                });
+            }
+
+            function stopStoryTicker() {
+                if (storyRaf) {
+                    cancelAnimationFrame(storyRaf);
+                    storyRaf = null;
+                }
+            }
+
+            function storyTick(now) {
+                if (!storyViewer || storyViewer.hidden) return;
+                if (!storyPaused) {
+                    if (storyLastTick) storyElapsed += now - storyLastTick;
+                    storyLastTick = now;
+                } else {
+                    storyLastTick = 0;
+                }
+
+                var pct = Math.min(100, (storyElapsed / STORY_DURATION) * 100);
+                if (activeFill) activeFill.style.width = pct + '%';
+
+                if (pct >= 100) {
+                    showStory(storyIndex + 1, true);
+                    return;
+                }
+                storyRaf = requestAnimationFrame(storyTick);
+            }
+
+            function startStoryTicker() {
+                stopStoryTicker();
+                storyElapsed = 0;
+                storyLastTick = 0;
+                storyPaused = false;
+                storyRaf = requestAnimationFrame(storyTick);
+            }
+
+            function showStory(index, auto) {
+                if (!storyAvatars.length || !storyViewer) return;
+
+                if (index >= storyAvatars.length) {
+                    if (auto) closeStory();
+                    else showStory(0, false);
+                    return;
+                }
+                if (index < 0) index = storyAvatars.length - 1;
+
+                storyIndex = index;
+                var avatar = storyAvatars[index];
+                var img = avatar.getAttribute('data-img') || FALLBACK_IMG;
+
+                if (viewerImage) {
+                    viewerImage.style.opacity = '0';
+                    viewerImage.src = img;
+                    viewerImage.alt = avatar.getAttribute('aria-label') || 'استوری ابزار صنعتی';
+                    requestAnimationFrame(function () {
+                        if (viewerImage) viewerImage.style.opacity = '1';
+                    });
+                }
+                if (viewerKicker) viewerKicker.textContent = avatar.getAttribute('data-kicker') || 'ابزار صنعتی';
+                if (viewerTitle) viewerTitle.textContent = avatar.getAttribute('data-title') || '';
+                if (viewerText) viewerText.textContent = avatar.getAttribute('data-text') || '';
+                if (viewerCta) viewerCta.href = avatar.getAttribute('data-href') || '#tools';
+                if (viewerCounter) viewerCounter.textContent = padFa(index + 1) + ' / ' + padFa(storyAvatars.length);
+
+                activeFill = null;
+                if (storyProgress && storyProgress.children[index]) {
+                    var segments = storyProgress.children;
+                    for (var i = 0; i < segments.length; i++) {
+                        var fill = segments[i].querySelector('i');
+                        if (fill) fill.style.width = i < index ? '100%' : '0%';
+                    }
+                    activeFill = segments[index].querySelector('i');
+                }
+
+                startStoryTicker();
+            }
+
+            function openStory(index) {
+                if (!storyViewer) return;
+                lastFocused = document.activeElement;
+                buildProgress();
+                storyViewer.hidden = false;
+                document.documentElement.classList.add('story-open');
+                document.body.classList.add('story-open');
+                showStory(index, false);
+                if (storyClose) storyClose.focus();
+            }
+
+            function closeStory() {
+                if (!storyViewer) return;
+                stopStoryTicker();
+                storyViewer.hidden = true;
+                document.documentElement.classList.remove('story-open');
+                document.body.classList.remove('story-open');
+                if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+            }
+
+            if (viewerImage) {
+                viewerImage.onerror = function () {
+                    this.onerror = null;
+                    this.src = FALLBACK_IMG;
+                };
+            }
+
+            storyAvatars.forEach(function (avatar, index) {
+                avatar.addEventListener('click', function () { openStory(index); });
+            });
+
+            if (storyClose) storyClose.addEventListener('click', closeStory);
+            storyViewer && storyViewer.querySelectorAll('[data-close-story]').forEach(function (el) {
+                el.addEventListener('click', closeStory);
+            });
+            if (storyNext) storyNext.addEventListener('click', function () { showStory(storyIndex + 1, false); });
+            if (storyPrev) storyPrev.addEventListener('click', function () { showStory(storyIndex - 1, false); });
+            if (viewerCta) viewerCta.addEventListener('click', closeStory);
+
+            document.addEventListener('keydown', function (e) {
+                if (!storyViewer || storyViewer.hidden) return;
+                if (e.key === 'Escape') closeStory();
+                else if (e.key === 'ArrowLeft') { e.preventDefault(); showStory(storyIndex + 1, false); }
+                else if (e.key === 'ArrowRight') { e.preventDefault(); showStory(storyIndex - 1, false); }
+                else if (e.key === ' ') { e.preventDefault(); storyPaused = !storyPaused; }
+            });
+
+            if (viewerStage) {
+                viewerStage.addEventListener('touchstart', function (e) {
+                    if (e.touches.length !== 1) return;
+                    touchStartX = e.touches[0].clientX;
+                    touchStartY = e.touches[0].clientY;
+                }, { passive: true });
+
+                viewerStage.addEventListener('touchend', function (e) {
+                    if (!e.changedTouches.length) return;
+                    var dx = e.changedTouches[0].clientX - touchStartX;
+                    var dy = e.changedTouches[0].clientY - touchStartY;
+                    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+                        if (dx < 0) showStory(storyIndex + 1, false);
+                        else showStory(storyIndex - 1, false);
+                    }
+                }, { passive: true });
+
+                viewerStage.addEventListener('pointerdown', function (e) {
+                    if (e.target.closest('button, a')) return;
+                    storyPaused = true;
+                });
+                ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (type) {
+                    viewerStage.addEventListener(type, function () { storyPaused = false; });
+                });
+            }
+        })();
+    </script><script>
+        (function () {
+            var year = document.getElementById('footerYear');
+            if (year) year.textContent = String(new Date().getFullYear());
+        })();
+    </script></body>
+</html>
